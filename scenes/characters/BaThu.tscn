@@ -1,0 +1,112 @@
+[gd_scene format=3 uid="uid://dyoc0jn03f7by"]
+
+[ext_resource type="Texture2D" uid="uid://lxcnbs3g0u1w" path="res://assets/characters/BaThuu/character/attack/attack_00.png" id="1_1nspd"]
+[ext_resource type="Script" uid="uid://ba68g6rmhw2hm" path="res://scripts/characters/BaThu.gd" id="1_wms7g"]
+[ext_resource type="Texture2D" uid="uid://dqucdqa4b3ikp" path="res://assets/characters/BaThuu/character/attack/attack_01.png" id="2_wms7g"]
+[ext_resource type="Texture2D" uid="uid://dhgmnclg6iibi" path="res://assets/characters/BaThuu/character/attack/attack_02.png" id="3_mhufk"]
+[ext_resource type="Texture2D" uid="uid://c1rnofmrcth10" path="res://assets/characters/BaThuu/character/attack/attack_03.png" id="4_klwk3"]
+[ext_resource type="Texture2D" uid="uid://cya2scx4inl1o" path="res://assets/characters/BaThuu/character/drink_aggressive/drink_aggressive_00.png" id="5_0xwpa"]
+[ext_resource type="Texture2D" uid="uid://dvfk2jslhfv5e" path="res://assets/characters/BaThuu/character/drink_aggressive/drink_aggressive_01.png" id="6_67hq8"]
+[ext_resource type="Texture2D" uid="uid://dpv1ipk6ius5i" path="res://assets/characters/BaThuu/character/drink_aggressive/drink_aggressive_02.png" id="7_narqe"]
+[ext_resource type="Texture2D" uid="uid://i7jp55bursqo" path="res://assets/characters/BaThuu/character/drink_aggressive/drink_aggressive_03.png" id="8_ne6oq"]
+[ext_resource type="Texture2D" uid="uid://bo6f7vwhsbaif" path="res://assets/characters/BaThuu/character/idle/idle_00.png" id="9_2mpes"]
+[ext_resource type="Texture2D" uid="uid://dgmjrxu3jdc7e" path="res://assets/characters/BaThuu/character/idle/idle_01.png" id="10_32sie"]
+[ext_resource type="Texture2D" uid="uid://cl15pvv0lbchy" path="res://assets/characters/BaThuu/character/idle/idle_02.png" id="11_e5in6"]
+[ext_resource type="Texture2D" uid="uid://kty65o13ccj0" path="res://assets/characters/BaThuu/character/idle/idle_03.png" id="12_4vlbk"]
+[ext_resource type="Texture2D" uid="uid://fl1fq7o1or5p" path="res://assets/characters/BaThuu/character/walk/walk_00.png" id="13_fyr0k"]
+[ext_resource type="Texture2D" uid="uid://cjqlauj8y6415" path="res://assets/characters/BaThuu/character/walk/walk_01.png" id="14_hssi6"]
+[ext_resource type="Texture2D" uid="uid://dmjoh2m7vvpir" path="res://assets/characters/BaThuu/character/walk/walk_02.png" id="15_q2ab3"]
+[ext_resource type="Texture2D" uid="uid://bu74trqwqtowx" path="res://assets/characters/BaThuu/character/walk/walk_03.png" id="16_y0ucs"]
+[ext_resource type="Texture2D" uid="uid://bq6ptf0oqieso" path="res://assets/characters/BaThuu/character/walk/walk_04.png" id="17_s37de"]
+[ext_resource type="Texture2D" uid="uid://dtibvey8bgyjk" path="res://assets/characters/BaThuu/character/walk/walk_05.png" id="18_bj3oa"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_tkplo"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_1nspd")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_wms7g")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_mhufk")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_klwk3")
+}],
+"loop": 0,
+"name": &"attack",
+"speed": 6.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("5_0xwpa")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_67hq8")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_narqe")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_ne6oq")
+}],
+"loop": 0,
+"name": &"drink_",
+"speed": 3.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("9_2mpes")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_32sie")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_e5in6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_4vlbk")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 6.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("13_fyr0k")
+}, {
+"duration": 1.0,
+"texture": ExtResource("14_hssi6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("15_q2ab3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("16_y0ucs")
+}, {
+"duration": 1.0,
+"texture": ExtResource("17_s37de")
+}, {
+"duration": 1.0,
+"texture": ExtResource("18_bj3oa")
+}],
+"loop": 1,
+"name": &"walk",
+"speed": 10.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_dqi3r"]
+size = Vector2(20, 48)
+
+[node name="BaThu" type="CharacterBody2D" unique_id=846598141]
+script = ExtResource("1_wms7g")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=409504193]
+z_index = 1
+sprite_frames = SubResource("SpriteFrames_tkplo")
+animation = &"attack"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=343098359]
+shape = SubResource("RectangleShape2D_dqi3r")

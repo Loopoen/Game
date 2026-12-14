@@ -1,0 +1,130 @@
+[gd_scene format=3 uid="uid://djirv07ctya8s"]
+
+[ext_resource type="Texture2D" uid="uid://cfvu6ke2w4iy6" path="res://assets/backgrounds/chapter_01/House.png" id="1_hus7k"]
+[ext_resource type="PackedScene" uid="uid://dyoc0jn03f7by" path="res://scenes/characters/BaThu.tscn" id="2_wtnd0"]
+[ext_resource type="PackedScene" uid="uid://deckfelf7ggv" path="res://scenes/characters/Thu.tscn" id="3_koo0i"]
+[ext_resource type="Script" uid="uid://dqc76f0depbs3" path="res://scripts/characters/Thu.gd" id="5_a07ya"]
+[ext_resource type="Script" uid="uid://2b3lklqhegqq" path="res://scripts/managers/chapter_01.gd" id="6_mgr01"]
+[ext_resource type="Texture2D" uid="uid://dovebkot26wqf" path="res://assets/backgrounds/chapter_01/door/doorr_01.png" id="doorr_1"]
+[ext_resource type="Texture2D" uid="uid://d3536om7mwoem" path="res://assets/backgrounds/chapter_01/door/doorr_02.png" id="doorr_2"]
+[ext_resource type="Texture2D" uid="uid://qjyf6hl8v7vi" path="res://assets/backgrounds/chapter_01/door/doorr_03.png" id="doorr_3"]
+[ext_resource type="Texture2D" uid="uid://bj83q2epsal3" path="res://assets/backgrounds/chapter_01/door/doorr_04.png" id="doorr_4"]
+[ext_resource type="Texture2D" uid="uid://d1y0jjj0hrqgf" path="res://assets/backgrounds/chapter_01/door/doorr_05.png" id="doorr_5"]
+[ext_resource type="Texture2D" uid="uid://c361y316cpqdx" path="res://assets/backgrounds/chapter_01/door/doorr_06.png" id="doorr_6"]
+[ext_resource type="Texture2D" uid="uid://b31a2q0tlfue5" path="res://assets/backgrounds/chapter_01/door/door_01.png" id="door_1"]
+[ext_resource type="Texture2D" uid="uid://f5063cr0c6cq" path="res://assets/backgrounds/chapter_01/door/door_02.png" id="door_2"]
+[ext_resource type="Texture2D" uid="uid://dkamxk6r42j7l" path="res://assets/backgrounds/chapter_01/door/door_03.png" id="door_3"]
+[ext_resource type="Texture2D" uid="uid://dv6pkoiaii5et" path="res://assets/backgrounds/chapter_01/door/door_04.png" id="door_4"]
+[ext_resource type="Texture2D" uid="uid://dnx0r13h4cmy" path="res://assets/backgrounds/chapter_01/door/door_05.png" id="door_5"]
+[ext_resource type="Texture2D" uid="uid://fxqbo2lhmc06" path="res://assets/backgrounds/chapter_01/door/door_06.png" id="door_6"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_floor"]
+size = Vector2(1400, 40)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_door"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("door_1")
+}],
+"loop": 0,
+"name": &"closed",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("door_1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("door_2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("door_3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("door_4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("door_5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("door_6")
+}],
+"loop": 0,
+"name": &"open",
+"speed": 10.0
+}]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_doorr"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("doorr_1")
+}],
+"loop": 0,
+"name": &"closed",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("doorr_1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("doorr_2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("doorr_3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("doorr_4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("doorr_5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("doorr_6")
+}],
+"loop": 0,
+"name": &"open",
+"speed": 10.0
+}]
+
+[node name="Chapter01" type="Node2D" unique_id=1442517995]
+script = ExtResource("6_mgr01")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1914213281]
+z_index = -2
+position = Vector2(575.5, 324.75003)
+scale = Vector2(0.84300596, 0.8419312)
+texture = ExtResource("1_hus7k")
+
+[node name="Thu" parent="." unique_id=212213366 instance=ExtResource("3_koo0i")]
+position = Vector2(359, 362)
+scale = Vector2(0.84300596, 0.8419312)
+script = ExtResource("5_a07ya")
+
+[node name="BaThu" parent="." unique_id=846598141 instance=ExtResource("2_wtnd0")]
+position = Vector2(611, 363)
+
+[node name="Floor" type="StaticBody2D" parent="." unique_id=1175302455]
+position = Vector2(575, 405)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Floor" unique_id=679796408]
+position = Vector2(14, 189)
+shape = SubResource("RectangleShape2D_floor")
+
+[node name="Door" type="AnimatedSprite2D" parent="." unique_id=1496004601]
+z_index = -1
+position = Vector2(469, 595)
+scale = Vector2(0.65, 0.65)
+sprite_frames = SubResource("SpriteFrames_door")
+animation = &"closed"
+centered = false
+
+[node name="DoorR" type="AnimatedSprite2D" parent="." unique_id=1163766714]
+z_index = -1
+position = Vector2(862.99994, 224)
+scale = Vector2(0.65, 0.65)
+sprite_frames = SubResource("SpriteFrames_doorr")
+animation = &"closed"
+centered = false

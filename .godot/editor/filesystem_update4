@@ -1,0 +1,5 @@
+res://scripts/characters/Thu.gd
+res://scripts/characters/BaThu.gd
+res://scripts/managers/chapter_01.gd
+res://scenes/characters/Thu.tscn
+res://scenes/chapters/chapter_01/chapter_01.tscn

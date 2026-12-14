@@ -1,0 +1,7 @@
+CollisionShape2D
+StaticBody2D
+Sprite2D
+AnimatedSprite2D
+Node
+CharacterBody2D
+Node2D

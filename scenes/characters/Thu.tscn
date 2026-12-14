@@ -1,0 +1,93 @@
+[gd_scene format=3 uid="uid://deckfelf7ggv"]
+
+[ext_resource type="Texture2D" uid="uid://dkxnvs8evjtkj" path="res://assets/characters/Thu/defend/defend_01.png" id="1_qepvi"]
+[ext_resource type="Texture2D" uid="uid://de871ig56srdk" path="res://assets/characters/Thu/defend/defend_02.png" id="2_iow07"]
+[ext_resource type="Texture2D" uid="uid://nhj6mot4r8sf" path="res://assets/characters/Thu/defend/defend_03.png" id="3_duew5"]
+[ext_resource type="Texture2D" uid="uid://cb55y38kdp57k" path="res://assets/characters/Thu/defend/defend_04.png" id="4_ukbyx"]
+[ext_resource type="Texture2D" uid="uid://dp7whxn4o82jf" path="res://assets/characters/Thu/defend/defend_05.png" id="5_kppgl"]
+[ext_resource type="Texture2D" uid="uid://pf3adnssswtc" path="res://assets/characters/Thu/idle/idle_01.png" id="6_svpc1"]
+[ext_resource type="Texture2D" uid="uid://ddvw14ksa3e3q" path="res://assets/characters/Thu/idle/idle_02.png" id="7_8m18u"]
+[ext_resource type="Texture2D" uid="uid://06e56lobjhru" path="res://assets/characters/Thu/idle/idle_03.png" id="8_gkpg8"]
+[ext_resource type="Texture2D" uid="uid://dhfvtkqo3om3a" path="res://assets/characters/Thu/idle/idle_04.png" id="9_vnri8"]
+[ext_resource type="Texture2D" uid="uid://bielehnr5g8ik" path="res://assets/characters/Thu/run/run_01.png" id="10_aa810"]
+[ext_resource type="Texture2D" uid="uid://cgthak6cu7rm8" path="res://assets/characters/Thu/run/run_02.png" id="11_5du51"]
+[ext_resource type="Texture2D" uid="uid://cmn76fxlo3h46" path="res://assets/characters/Thu/run/run_03.png" id="12_vs4fs"]
+[ext_resource type="Texture2D" uid="uid://dkdlwucn2dioa" path="res://assets/characters/Thu/run/run_04.png" id="13_cakih"]
+[ext_resource type="Texture2D" uid="uid://lyo4x64ssgf7" path="res://assets/characters/Thu/run/run_05.png" id="14_x4fog"]
+[ext_resource type="Texture2D" uid="uid://bqvr1irei8sk1" path="res://assets/characters/Thu/run/run_06.png" id="15_fq2bb"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_iqxgm"]
+size = Vector2(20, 48)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_xcrt7"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_qepvi")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_iow07")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_duew5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_ukbyx")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_kppgl")
+}],
+"loop": 0,
+"name": &"defend",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("6_svpc1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_8m18u")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_gkpg8")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_vnri8")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 6.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("10_aa810")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_5du51")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_vs4fs")
+}, {
+"duration": 1.0,
+"texture": ExtResource("13_cakih")
+}, {
+"duration": 1.0,
+"texture": ExtResource("14_x4fog")
+}, {
+"duration": 1.0,
+"texture": ExtResource("15_fq2bb")
+}],
+"loop": 1,
+"name": &"run",
+"speed": 10.0
+}]
+
+[node name="Thu" type="CharacterBody2D" unique_id=212213366]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1609498569]
+shape = SubResource("RectangleShape2D_iqxgm")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1291100266]
+z_index = 1
+sprite_frames = SubResource("SpriteFrames_xcrt7")
+animation = &"defend"
