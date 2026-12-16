@@ -15,7 +15,9 @@ var action_locked := false
 
 
 func _ready() -> void:
-	collision_mask = 0 
+	collision_layer = 2
+	collision_mask = 1
+
 	animated_sprite.play("idle")
 
 
@@ -25,7 +27,11 @@ func _physics_process(delta: float) -> void:
 		move_and_slide()
 		return
 
-	var direction := Input.get_vector("ui_left", "ui_right", "ui_up", "ui_down")
+	var direction := Input.get_vector(
+		"ui_left", "ui_right",
+		"ui_up", "ui_down"
+	)
+
 	if direction == Vector2.ZERO:
 		direction = Vector2(
 			float(Input.is_physical_key_pressed(KEY_D)) - float(Input.is_physical_key_pressed(KEY_A)),
@@ -35,16 +41,20 @@ func _physics_process(delta: float) -> void:
 	if direction != Vector2.ZERO:
 		if direction.x != 0.0:
 			animated_sprite.flip_h = direction.x < 0.0
+
 		var speed := RUN_SPEED if Input.is_key_pressed(KEY_SHIFT) else WALK_SPEED
 		velocity = direction * speed
-		# Thu hiện có animation run, chưa có walk.
 		play_animation("run")
 	else:
 		velocity = Vector2.ZERO
 		play_animation("idle")
 
 	move_and_slide()
-	global_position = global_position.clamp(MOVE_BOUNDS.position, MOVE_BOUNDS.end)
+
+	global_position = global_position.clamp(
+		MOVE_BOUNDS.position,
+		MOVE_BOUNDS.end
+	)
 
 
 func play_animation(animation_name: String) -> void:
@@ -54,7 +64,17 @@ func play_animation(animation_name: String) -> void:
 
 func play_intro_defense() -> void:
 	action_locked = true
-	velocity.x = 0.0
+	
+	
+	
+	
+	
+
+
+
+
+
+
 
 	animated_sprite.play("defend")
 	await animated_sprite.animation_finished

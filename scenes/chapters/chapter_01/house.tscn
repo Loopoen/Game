@@ -1,0 +1,96 @@
+[gd_scene format=3 uid="uid://djirv07ctya8s"]
+
+[ext_resource type="PackedScene" uid="uid://dyoc0jn03f7by" path="res://scenes/characters/BaThu.tscn" id="2_wtnd0"]
+[ext_resource type="PackedScene" uid="uid://deckfelf7ggv" path="res://scenes/characters/Thu.tscn" id="3_koo0i"]
+[ext_resource type="Script" uid="uid://dqc76f0depbs3" path="res://scripts/characters/Thu.gd" id="5_a07ya"]
+[ext_resource type="Texture2D" uid="uid://cwxrslae2wcax" path="res://assets/backgrounds/chapter_01/House.jpeg" id="5_vjytj"]
+[ext_resource type="Texture2D" uid="uid://cg0wdfvjo2ekh" path="res://assets/backgrounds/chapter_01/furniture/03_ban_tho.png" id="6_awqnq"]
+[ext_resource type="Script" uid="uid://2b3lklqhegqq" path="res://scripts/managers/chapter_01.gd" id="6_mgr01"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_floor"]
+size = Vector2(345.25, 30)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_kqweu"]
+size = Vector2(373, 35)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_dqi3r"]
+size = Vector2(689.13403, 457.64355)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_tkplo"]
+size = Vector2(690.32196, 480.03674)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_efglc"]
+size = Vector2(434.99713, 241.17773)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_door"]
+size = Vector2(100, 40)
+
+[node name="Chapter01" type="Node2D" unique_id=1442517995]
+script = ExtResource("6_mgr01")
+
+[node name="Thu" parent="." unique_id=212213366 instance=ExtResource("3_koo0i")]
+position = Vector2(359, 362)
+scale = Vector2(0.84300596, 0.8419312)
+script = ExtResource("5_a07ya")
+
+[node name="BaThu" parent="." unique_id=846598141 instance=ExtResource("2_wtnd0")]
+position = Vector2(611, 363)
+
+[node name="Floor" type="StaticBody2D" parent="." unique_id=1175302455]
+position = Vector2(575, 405)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Floor" unique_id=679796408]
+position = Vector2(-294.625, 219)
+shape = SubResource("RectangleShape2D_floor")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="Floor" unique_id=623575112]
+position = Vector2(239.5, 212.5)
+shape = SubResource("RectangleShape2D_kqweu")
+
+[node name="Wall" type="StaticBody2D" parent="." unique_id=1771548038]
+position = Vector2(581.5, 333.00006)
+scale = Vector2(0.42299107, 0.43121696)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Wall" unique_id=258711426]
+position = Vector2(-624.7144, -451.44745)
+scale = Vector2(0.9999992, 0.9999992)
+shape = SubResource("RectangleShape2D_dqi3r")
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Wall" unique_id=1885058801]
+position = Vector2(-918.4591, -517.1413)
+scale = Vector2(6.894228, 2.607955)
+polygon = PackedVector2Array(-9.944462, -56.90937, -41.4924, 253.4247, -30.176292, 413.48242, 3.0862122, 154.72246)
+
+[node name="CollisionPolygon2D2" type="CollisionPolygon2D" parent="Wall" unique_id=765091514]
+position = Vector2(117.0238, -1412.2823)
+scale = Vector2(7.460305, 2.4896421)
+polygon = PackedVector2Array(86.51169, 282.2344, 120.102325, 644.5749, 112.81378, 789.88367, 85.8779, 508.58075)
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="Wall" unique_id=1358197661]
+position = Vector2(412.5381, -458.0061)
+scale = Vector2(0.9999996, 0.9999996)
+shape = SubResource("RectangleShape2D_tkplo")
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="Wall" unique_id=1157059845]
+position = Vector2(-100.47461, -556.5643)
+scale = Vector2(0.9999996, 0.9999996)
+shape = SubResource("RectangleShape2D_efglc")
+
+[node name="House" type="Sprite2D" parent="." unique_id=278705608]
+z_index = -1
+position = Vector2(580, 326)
+scale = Vector2(0.43080357, 0.4279101)
+texture = ExtResource("5_vjytj")
+
+[node name="DoorKitchen" type="Area2D" parent="." unique_id=1279819916]
+position = Vector2(540, 262)
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DoorKitchen" unique_id=372798174]
+shape = SubResource("RectangleShape2D_door")
+
+[node name="03BanTho" type="Sprite2D" parent="." unique_id=213886073]
+position = Vector2(483, 392)
+scale = Vector2(0.36090225, 0.34690553)
+texture = ExtResource("6_awqnq")

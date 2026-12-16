@@ -1,0 +1,35 @@
+[gd_scene format=3 uid="uid://sx2cxsda66ac"]
+
+[ext_resource type="PackedScene" uid="uid://deckfelf7ggv" path="res://scenes/characters/Thu.tscn" id="1_thu"]
+[ext_resource type="Texture2D" uid="uid://bqhsa7iiol8n7" path="res://assets/backgrounds/chapter_01/kitchen.jpeg" id="2_bg"]
+[ext_resource type="Script" uid="uid://cupxgm2002vrf" path="res://scripts/managers/kitchen.gd" id="3_mgr"]
+[ext_resource type="Script" uid="uid://dqc76f0depbs3" path="res://scripts/characters/Thu.gd" id="4_thu"]
+[ext_resource type="PackedScene" uid="uid://dyoc0jn03f7by" path="res://scenes/characters/BaThu.tscn" id="5_ba"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_door"]
+size = Vector2(100, 40)
+
+[node name="Kitten" type="Node2D" unique_id=289975275]
+script = ExtResource("3_mgr")
+
+[node name="Background" type="Sprite2D" parent="." unique_id=1030255016]
+z_index = -1
+position = Vector2(576, 324)
+scale = Vector2(0.857, 0.857)
+texture = ExtResource("2_bg")
+
+[node name="Thu" parent="." unique_id=1606462338 instance=ExtResource("1_thu")]
+position = Vector2(531, 530)
+scale = Vector2(0.843, 0.842)
+script = ExtResource("4_thu")
+
+[node name="BaThu" parent="." unique_id=2128351981 instance=ExtResource("5_ba")]
+position = Vector2(620, 540)
+
+[node name="DoorHouse" type="Area2D" parent="." unique_id=1214444310]
+position = Vector2(531, 610)
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DoorHouse" unique_id=1413242894]
+shape = SubResource("RectangleShape2D_door")

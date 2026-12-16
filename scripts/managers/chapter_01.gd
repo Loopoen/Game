@@ -27,6 +27,21 @@ func _ready() -> void:
 	add_child(dialog)
 	dialog.dialog_finished.connect(_on_dialog_finished)
 
+	$DoorKitchen.body_entered.connect(_on_door_kitchen_entered)
+
+	if SceneTransition.returning_from_kitchen:
+		SceneTransition.returning_from_kitchen = false
+		intro_done = true
+		girl.position = Vector2(540, 320)
+		girl.control_enabled = true
+		man.visible = false
+		man.global_position = $DoorKitchen.global_position
+		await get_tree().create_timer(0.5).timeout
+		man.visible = true
+		man.target = girl
+		man.start_chasing()
+		return
+
 	man.start_intro(girl)
 
 
@@ -35,7 +50,7 @@ func _on_man_attack_started() -> void:
 
 
 func _on_girl_defense_finished() -> void:
-	# Đòn mở màn xong: hai người đối thoại, rồi mới cho chơi.
+
 	if dialog.visible:
 		return
 	if not intro_done:
@@ -53,3 +68,9 @@ func _on_dialog_finished() -> void:
 func _on_man_target_hit() -> void:
 
 	girl.play_intro_defense()
+
+
+func _on_door_kitchen_entered(body: Node) -> void:
+	if body == girl and intro_done:
+		girl.control_enabled = false
+		SceneTransition.change_scene("res://scenes/chapters/chapter_01/kitten.tscn")

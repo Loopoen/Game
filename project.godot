@@ -18,6 +18,10 @@ config/name="AdventureOfThu"
 run/main_scene="uid://djirv07ctya8s"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 
+[autoload]
+
+SceneTransition="*res://scripts/managers/scene_transition.gd"
+
 [rendering]
 
 textures/canvas_textures/default_texture_filter=0
