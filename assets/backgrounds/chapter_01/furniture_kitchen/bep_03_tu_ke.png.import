@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://f8u0lxfcphv"
-path="res://.godot/imported/sprite_sheet_7_furniture.png-d0f427c1fe3cc66dba7d369871fd24f0.ctex"
+uid="uid://bt5210b3nai4s"
+path="res://.godot/imported/bep_03_tu_ke.png-8d8aa64651a0afd3346a8669c7257d39.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/backgrounds/chapter_01/furniture/sprite_sheet_7_furniture.png"
-dest_files=["res://.godot/imported/sprite_sheet_7_furniture.png-d0f427c1fe3cc66dba7d369871fd24f0.ctex"]
+source_file="res://assets/backgrounds/chapter_01/furniture_kitchen/bep_03_tu_ke.png"
+dest_files=["res://.godot/imported/bep_03_tu_ke.png-8d8aa64651a0afd3346a8669c7257d39.ctex"]
 
 [params]
 

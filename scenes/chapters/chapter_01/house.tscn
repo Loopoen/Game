@@ -4,7 +4,8 @@
 [ext_resource type="PackedScene" uid="uid://deckfelf7ggv" path="res://scenes/characters/Thu.tscn" id="3_koo0i"]
 [ext_resource type="Script" uid="uid://dqc76f0depbs3" path="res://scripts/characters/Thu.gd" id="5_a07ya"]
 [ext_resource type="Texture2D" uid="uid://cwxrslae2wcax" path="res://assets/backgrounds/chapter_01/House.jpeg" id="5_vjytj"]
-[ext_resource type="Texture2D" uid="uid://cg0wdfvjo2ekh" path="res://assets/backgrounds/chapter_01/furniture/03_ban_tho.png" id="6_awqnq"]
+[ext_resource type="Texture2D" uid="uid://crim2n7fbr3gy" path="res://assets/backgrounds/chapter_01/furniture/03_ban_tho.png" id="6_awqnq"]
+[ext_resource type="Texture2D" uid="uid://doiafsoifjjji" path="res://assets/backgrounds/chapter_01/furniture/01_giuong_go.png" id="6_hq8mr"]
 [ext_resource type="Script" uid="uid://2b3lklqhegqq" path="res://scripts/managers/chapter_01.gd" id="6_mgr01"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_floor"]
@@ -78,7 +79,7 @@ shape = SubResource("RectangleShape2D_efglc")
 
 [node name="House" type="Sprite2D" parent="." unique_id=278705608]
 z_index = -1
-position = Vector2(580, 326)
+position = Vector2(584, 324)
 scale = Vector2(0.43080357, 0.4279101)
 texture = ExtResource("5_vjytj")
 
@@ -90,7 +91,12 @@ collision_mask = 2
 [node name="CollisionShape2D" type="CollisionShape2D" parent="DoorKitchen" unique_id=372798174]
 shape = SubResource("RectangleShape2D_door")
 
-[node name="03BanTho" type="Sprite2D" parent="." unique_id=213886073]
-position = Vector2(483, 392)
-scale = Vector2(0.36090225, 0.34690553)
+[node name="01GiuongGo" type="Sprite2D" parent="." unique_id=633367849]
+position = Vector2(222.00003, 329)
+scale = Vector2(0.3711339, 0.3728071)
+texture = ExtResource("6_hq8mr")
+
+[node name="03BanTho" type="Sprite2D" parent="." unique_id=512087876]
+position = Vector2(822, 310)
+scale = Vector2(0.39849603, 0.41205212)
 texture = ExtResource("6_awqnq")

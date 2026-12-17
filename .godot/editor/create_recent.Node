@@ -1,6 +1,7 @@
+TileMapLayer
 CollisionShape2D
-CollisionPolygon2D
 StaticBody2D
+CollisionPolygon2D
 Sprite2D
 AnimatedSprite2D
 Node

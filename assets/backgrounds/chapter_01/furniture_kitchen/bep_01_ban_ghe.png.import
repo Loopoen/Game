@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bqhsa7iiol8n7"
-path="res://.godot/imported/kitchen.jpeg-9f4c0f41e99e21cae578f4dc9c58145e.ctex"
+uid="uid://cns1nwkfd0ewl"
+path="res://.godot/imported/bep_01_ban_ghe.png-e6a42b8f9a9f09c108a5e822b913ad1d.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/backgrounds/chapter_01/kitchen.jpeg"
-dest_files=["res://.godot/imported/kitchen.jpeg-9f4c0f41e99e21cae578f4dc9c58145e.ctex"]
+source_file="res://assets/backgrounds/chapter_01/furniture_kitchen/bep_01_ban_ghe.png"
+dest_files=["res://.godot/imported/bep_01_ban_ghe.png-e6a42b8f9a9f09c108a5e822b913ad1d.ctex"]
 
 [params]
 

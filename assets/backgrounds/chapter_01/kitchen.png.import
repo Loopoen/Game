@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dnseoe6jfv3cd"
-path="res://.godot/imported/background_removed.png-8dca36b14da72fe1231aa4c5e185a020.ctex"
+uid="uid://d082kj8w7gnyb"
+path="res://.godot/imported/kitchen.png-98d93fa9be2952a24a622a1ba64f82b9.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/backgrounds/chapter_01/furniture/background_removed.png"
-dest_files=["res://.godot/imported/background_removed.png-8dca36b14da72fe1231aa4c5e185a020.ctex"]
+source_file="res://assets/backgrounds/chapter_01/kitchen.png"
+dest_files=["res://.godot/imported/kitchen.png-98d93fa9be2952a24a622a1ba64f82b9.ctex"]
 
 [params]
 
