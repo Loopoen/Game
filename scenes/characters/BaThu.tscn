@@ -5,10 +5,14 @@
 [ext_resource type="Texture2D" uid="uid://dqucdqa4b3ikp" path="res://assets/characters/BaThuu/character/attack/attack_01.png" id="2_wms7g"]
 [ext_resource type="Texture2D" uid="uid://dhgmnclg6iibi" path="res://assets/characters/BaThuu/character/attack/attack_02.png" id="3_mhufk"]
 [ext_resource type="Texture2D" uid="uid://c1rnofmrcth10" path="res://assets/characters/BaThuu/character/attack/attack_03.png" id="4_klwk3"]
-[ext_resource type="Texture2D" uid="uid://cya2scx4inl1o" path="res://assets/characters/BaThuu/character/drink_aggressive/drink_aggressive_00.png" id="5_0xwpa"]
-[ext_resource type="Texture2D" uid="uid://dvfk2jslhfv5e" path="res://assets/characters/BaThuu/character/drink_aggressive/drink_aggressive_01.png" id="6_67hq8"]
-[ext_resource type="Texture2D" uid="uid://dpv1ipk6ius5i" path="res://assets/characters/BaThuu/character/drink_aggressive/drink_aggressive_02.png" id="7_narqe"]
-[ext_resource type="Texture2D" uid="uid://i7jp55bursqo" path="res://assets/characters/BaThuu/character/drink_aggressive/drink_aggressive_03.png" id="8_ne6oq"]
+[ext_resource type="Texture2D" path="res://assets/characters/BaThuu/character/attack/attack_04.png" id="19_atk04"]
+[ext_resource type="Texture2D" path="res://assets/characters/BaThuu/character/attack/attack_05.png" id="20_atk05"]
+[ext_resource type="Texture2D" path="res://assets/characters/BaThuu/character/shout/shout_00.png" id="21_sht00"]
+[ext_resource type="Texture2D" path="res://assets/characters/BaThuu/character/shout/shout_01.png" id="22_sht01"]
+[ext_resource type="Texture2D" path="res://assets/characters/BaThuu/character/shout/shout_02.png" id="23_sht02"]
+[ext_resource type="Texture2D" path="res://assets/characters/BaThuu/character/shout/shout_03.png" id="24_sht03"]
+[ext_resource type="Texture2D" path="res://assets/characters/BaThuu/character/shout/shout_04.png" id="25_sht04"]
+[ext_resource type="Texture2D" path="res://assets/characters/BaThuu/character/shout/shout_05.png" id="26_sht05"]
 [ext_resource type="Texture2D" uid="uid://bo6f7vwhsbaif" path="res://assets/characters/BaThuu/character/idle/idle_00.png" id="9_2mpes"]
 [ext_resource type="Texture2D" uid="uid://dgmjrxu3jdc7e" path="res://assets/characters/BaThuu/character/idle/idle_01.png" id="10_32sie"]
 [ext_resource type="Texture2D" uid="uid://cl15pvv0lbchy" path="res://assets/characters/BaThuu/character/idle/idle_02.png" id="11_e5in6"]
@@ -19,6 +23,7 @@
 [ext_resource type="Texture2D" uid="uid://bu74trqwqtowx" path="res://assets/characters/BaThuu/character/walk/walk_03.png" id="16_y0ucs"]
 [ext_resource type="Texture2D" uid="uid://bq6ptf0oqieso" path="res://assets/characters/BaThuu/character/walk/walk_04.png" id="17_s37de"]
 [ext_resource type="Texture2D" uid="uid://dtibvey8bgyjk" path="res://assets/characters/BaThuu/character/walk/walk_05.png" id="18_bj3oa"]
+[ext_resource type="Texture2D" path="res://assets/backgrounds/chapter_01/shadow_oval.png" id="27_shdw"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_tkplo"]
 animations = [{
@@ -34,44 +39,71 @@ animations = [{
 }, {
 "duration": 1.0,
 "texture": ExtResource("4_klwk3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("19_atk04")
+}, {
+"duration": 1.0,
+"texture": ExtResource("20_atk05")
 }],
-"loop": 0,
+"loop": false,
 "name": &"attack",
-"speed": 6.0
-}, {
-"frames": [{
-"duration": 1.0,
-"texture": ExtResource("5_0xwpa")
-}, {
-"duration": 1.0,
-"texture": ExtResource("6_67hq8")
-}, {
-"duration": 1.0,
-"texture": ExtResource("7_narqe")
-}, {
-"duration": 1.0,
-"texture": ExtResource("8_ne6oq")
-}],
-"loop": 0,
-"name": &"drink_",
-"speed": 3.0
+"speed": 10.0
 }, {
 "frames": [{
 "duration": 1.0,
 "texture": ExtResource("9_2mpes")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 5.0
 }, {
-"duration": 1.0,
-"texture": ExtResource("10_32sie")
-}, {
-"duration": 1.0,
-"texture": ExtResource("11_e5in6")
-}, {
+"frames": [{
 "duration": 1.0,
 "texture": ExtResource("12_4vlbk")
 }],
-"loop": 1,
-"name": &"idle",
-"speed": 6.0
+"loop": true,
+"name": &"idle_back",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("11_e5in6")
+}],
+"loop": true,
+"name": &"idle_back_right",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("10_32sie")
+}],
+"loop": true,
+"name": &"idle_side",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("21_sht00")
+}, {
+"duration": 1.0,
+"texture": ExtResource("22_sht01")
+}, {
+"duration": 1.0,
+"texture": ExtResource("23_sht02")
+}, {
+"duration": 1.0,
+"texture": ExtResource("24_sht03")
+}, {
+"duration": 1.0,
+"texture": ExtResource("25_sht04")
+}, {
+"duration": 1.0,
+"texture": ExtResource("26_sht05")
+}],
+"loop": true,
+"name": &"shout",
+"speed": 8.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -92,21 +124,29 @@ animations = [{
 "duration": 1.0,
 "texture": ExtResource("18_bj3oa")
 }],
-"loop": 1,
+"loop": true,
 "name": &"walk",
-"speed": 10.0
+"speed": 9.0
 }]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_dqi3r"]
-size = Vector2(20, 48)
+size = Vector2(32, 22)
 
 [node name="BaThu" type="CharacterBody2D" unique_id=846598141]
 script = ExtResource("1_wms7g")
 
+[node name="Shadow" type="Sprite2D" parent="."]
+z_index = -1
+modulate = Color(1, 1, 1, 0.75)
+position = Vector2(0, 68)
+scale = Vector2(0.50, 0.28)
+texture = ExtResource("27_shdw")
+
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=409504193]
-z_index = 1
+scale = Vector2(0.86, 0.86)
 sprite_frames = SubResource("SpriteFrames_tkplo")
-animation = &"attack"
+animation = &"idle"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=343098359]
+position = Vector2(0, 56)
 shape = SubResource("RectangleShape2D_dqi3r")

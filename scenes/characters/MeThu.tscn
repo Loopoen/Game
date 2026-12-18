@@ -1,0 +1,124 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/characters/MeThu.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://assets/backgrounds/chapter_01/shadow_oval.png" id="2_shdw"]
+[ext_resource type="Texture2D" path="res://assets/characters/MeThu/cook/cook_01.png" id="3_c01"]
+[ext_resource type="Texture2D" path="res://assets/characters/MeThu/cook/cook_02.png" id="4_c02"]
+[ext_resource type="Texture2D" path="res://assets/characters/MeThu/cook/cook_03.png" id="5_c03"]
+[ext_resource type="Texture2D" path="res://assets/characters/MeThu/cook/cook_04.png" id="6_c04"]
+[ext_resource type="Texture2D" path="res://assets/characters/MeThu/shock_cry/shock_cry_01.png" id="7_s01"]
+[ext_resource type="Texture2D" path="res://assets/characters/MeThu/shock_cry/shock_cry_02.png" id="8_s02"]
+[ext_resource type="Texture2D" path="res://assets/characters/MeThu/shock_cry/shock_cry_03.png" id="9_s03"]
+[ext_resource type="Texture2D" path="res://assets/characters/MeThu/shock_cry/shock_cry_04.png" id="10_s04"]
+[ext_resource type="Texture2D" path="res://assets/characters/MeThu/shield/shield_01.png" id="11_sh01"]
+[ext_resource type="Texture2D" path="res://assets/characters/MeThu/shield/shield_02.png" id="12_sh02"]
+[ext_resource type="Texture2D" path="res://assets/characters/MeThu/shield/shield_03.png" id="13_sh03"]
+[ext_resource type="Texture2D" path="res://assets/characters/MeThu/shield/shield_04.png" id="14_sh04"]
+[ext_resource type="Texture2D" path="res://assets/characters/MeThu/crouch_cry/crouch_cry_01.png" id="15_cr01"]
+[ext_resource type="Texture2D" path="res://assets/characters/MeThu/crouch_cry/crouch_cry_02.png" id="16_cr02"]
+[ext_resource type="Texture2D" path="res://assets/characters/MeThu/crouch_cry/crouch_cry_03.png" id="17_cr03"]
+[ext_resource type="Texture2D" path="res://assets/characters/MeThu/crouch_cry/crouch_cry_04.png" id="18_cr04"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_methu"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_c01")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_c02")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_c03")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_c04")
+}],
+"loop": true,
+"name": &"cook",
+"speed": 4.5
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("15_cr01")
+}, {
+"duration": 1.0,
+"texture": ExtResource("16_cr02")
+}, {
+"duration": 1.0,
+"texture": ExtResource("17_cr03")
+}, {
+"duration": 1.0,
+"texture": ExtResource("18_cr04")
+}],
+"loop": true,
+"name": &"crouch_cry",
+"speed": 4.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("11_sh01")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_sh02")
+}, {
+"duration": 1.0,
+"texture": ExtResource("13_sh03")
+}, {
+"duration": 1.0,
+"texture": ExtResource("14_sh04")
+}],
+"loop": false,
+"name": &"shield",
+"speed": 6.5
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("7_s01")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_s02")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_s03")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_s04")
+}],
+"loop": true,
+"name": &"shock_cry",
+"speed": 5.5
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_foot"]
+size = Vector2(32, 20)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_shield"]
+radius = 108.0
+
+[node name="MeThu" type="StaticBody2D"]
+script = ExtResource("1_script")
+
+[node name="Shadow" type="Sprite2D" parent="."]
+z_index = -1
+modulate = Color(1, 1, 1, 0.72)
+position = Vector2(0, 64)
+scale = Vector2(0.48, 0.28)
+texture = ExtResource("2_shdw")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+scale = Vector2(0.72, 0.72)
+sprite_frames = SubResource("SpriteFrames_methu")
+animation = &"cook"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, 52)
+shape = SubResource("RectangleShape2D_foot")
+
+[node name="ShieldZone" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ShieldZone"]
+position = Vector2(0, 35)
+shape = SubResource("CircleShape2D_shield")

@@ -1,10 +1,9 @@
-
 extends CharacterBody2D
 
 signal attack_started
 signal target_hit
 
-const CHASE_SPEED := 85.0
+const CHASE_SPEED := 88.0
 const APPROACH_SPEED := 150.0
 const STOP_DISTANCE := 65.0
 const ATTACK_COOLDOWN := 1.0
@@ -14,6 +13,8 @@ var target: CharacterBody2D
 var approaching := false
 var chasing := false
 var attacking := false
+var shouting := false
+var staggered := false
 var cooldown := 0.0
 
 @onready var animated_sprite: AnimatedSprite2D = $AnimatedSprite2D
@@ -27,7 +28,7 @@ func _ready() -> void:
 func _physics_process(delta: float) -> void:
 	cooldown = maxf(cooldown - delta, 0.0)
 
-	if attacking or target == null:
+	if attacking or staggered or target == null:
 		velocity = Vector2.ZERO
 		move_and_slide()
 		return
@@ -42,10 +43,14 @@ func _physics_process(delta: float) -> void:
 		animated_sprite.play("walk")
 	else:
 		velocity = Vector2.ZERO
+		if absf(offset.x) > 1.0:
+			animated_sprite.flip_h = offset.x < 0.0
 		if approaching:
 			start_attack()
 		elif chasing and cooldown <= 0.0:
 			start_attack()
+		elif shouting:
+			animated_sprite.play("shout")
 		else:
 			animated_sprite.play("idle")
 
@@ -60,14 +65,14 @@ func start_intro(player: CharacterBody2D) -> void:
 
 
 func start_attack() -> void:
-	if attacking:
+	if attacking or staggered:
 		return
 
 	attacking = true
 	if approaching:
-		attack_started.emit() 
+		attack_started.emit()
 	else:
-		target_hit.emit() 
+		target_hit.emit()
 
 	animated_sprite.play("attack")
 	await animated_sprite.animation_finished
@@ -80,6 +85,37 @@ func start_attack() -> void:
 	cooldown = ATTACK_COOLDOWN
 
 
+func start_shouting() -> void:
+	approaching = false
+	chasing = false
+	shouting = true
+
+
+func stop_shouting() -> void:
+	shouting = false
+
+
 func start_chasing() -> void:
 	approaching = false
+	shouting = false
 	chasing = true
+
+
+func pause_chase() -> void:
+	chasing = false
+	approaching = false
+
+
+func stagger_from_shield(push_from: Vector2, duration := 1.6) -> void:
+	staggered = true
+	attacking = false
+	cooldown = duration + 0.6
+	animated_sprite.play("shout")
+	var push_dir := (global_position - push_from).normalized()
+	if push_dir == Vector2.ZERO:
+		push_dir = Vector2(0, 1)
+	var tw := create_tween()
+	tw.tween_property(self, "global_position", (global_position + push_dir * 42.0).clamp(MOVE_BOUNDS.position, MOVE_BOUNDS.end), 0.28)
+	await get_tree().create_timer(duration).timeout
+	if is_inside_tree():
+		staggered = false

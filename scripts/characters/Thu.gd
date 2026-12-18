@@ -1,4 +1,3 @@
-
 extends CharacterBody2D
 
 signal defense_finished
@@ -10,6 +9,7 @@ const MOVE_BOUNDS := Rect2(9.0, 6.5, 1133.0, 636.5)
 
 var control_enabled := false
 var action_locked := false
+var facing_dir := "side"
 
 @onready var animated_sprite: AnimatedSprite2D = $AnimatedSprite2D
 
@@ -39,15 +39,30 @@ func _physics_process(delta: float) -> void:
 		).normalized()
 
 	if direction != Vector2.ZERO:
-		if direction.x != 0.0:
-			animated_sprite.flip_h = direction.x < 0.0
-
-		var speed := RUN_SPEED if Input.is_key_pressed(KEY_SHIFT) else WALK_SPEED
+		var is_running := Input.is_key_pressed(KEY_SHIFT)
+		var speed := RUN_SPEED if is_running else WALK_SPEED
 		velocity = direction * speed
-		play_animation("run")
+
+		if absf(direction.y) > absf(direction.x):
+			animated_sprite.flip_h = false
+			if direction.y < 0.0:
+				facing_dir = "up"
+				play_animation("run_up" if is_running else "walk_up")
+			else:
+				facing_dir = "down"
+				play_animation("run_down" if is_running else "walk_down")
+		else:
+			facing_dir = "side"
+			if direction.x != 0.0:
+				animated_sprite.flip_h = direction.x < 0.0
+			play_animation("run" if is_running else "walk")
 	else:
 		velocity = Vector2.ZERO
-		play_animation("idle")
+		if facing_dir == "up":
+			animated_sprite.flip_h = false
+			play_animation("idle_back")
+		else:
+			play_animation("idle")
 
 	move_and_slide()
 
@@ -64,18 +79,7 @@ func play_animation(animation_name: String) -> void:
 
 func play_intro_defense() -> void:
 	action_locked = true
-	
-	
-	
-	
-	
-
-
-
-
-
-
-
+	facing_dir = "side"
 	animated_sprite.play("defend")
 	await animated_sprite.animation_finished
 

@@ -3,6 +3,11 @@ extends CanvasLayer
 var rect: ColorRect
 var busy := false
 var returning_from_kitchen := false
+# Chapter 01 story progression:
+# "kitchen_spices" -> peaceful cooking with Mom (get spices)
+# "house_sweep"    -> peaceful sweeping living room -> Dad bangs on front door!
+# "chase"          -> dark gloomy chase (living room -> kitchen -> trail -> river)
+var story_phase := "kitchen_spices"
 
 
 func _ready() -> void:
@@ -13,6 +18,11 @@ func _ready() -> void:
 	rect.set_anchors_preset(Control.PRESET_FULL_RECT)
 	rect.modulate.a = 0.0
 	add_child(rect)
+
+
+func reset_chapter_01() -> void:
+	story_phase = "kitchen_spices"
+	returning_from_kitchen = false
 
 
 func change_scene(path: String, duration := 0.5) -> void:

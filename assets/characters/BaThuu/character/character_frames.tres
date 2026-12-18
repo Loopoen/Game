@@ -1,43 +1,62 @@
-[gd_resource type="SpriteFrames" load_steps=19 format=3]
+[gd_resource type="SpriteFrames" format=3]
 
-[ext_resource type="Texture2D" path="res://character/idle/idle_00.png" id="1_idle0"]
-[ext_resource type="Texture2D" path="res://character/idle/idle_01.png" id="2_idle1"]
-[ext_resource type="Texture2D" path="res://character/idle/idle_02.png" id="3_idle2"]
-[ext_resource type="Texture2D" path="res://character/idle/idle_03.png" id="4_idle3"]
-[ext_resource type="Texture2D" path="res://character/walk/walk_00.png" id="5_walk0"]
-[ext_resource type="Texture2D" path="res://character/walk/walk_01.png" id="6_walk1"]
-[ext_resource type="Texture2D" path="res://character/walk/walk_02.png" id="7_walk2"]
-[ext_resource type="Texture2D" path="res://character/walk/walk_03.png" id="8_walk3"]
-[ext_resource type="Texture2D" path="res://character/walk/walk_04.png" id="9_walk4"]
-[ext_resource type="Texture2D" path="res://character/walk/walk_05.png" id="10_walk5"]
-[ext_resource type="Texture2D" path="res://character/attack/attack_00.png" id="11_attack0"]
-[ext_resource type="Texture2D" path="res://character/attack/attack_01.png" id="12_attack1"]
-[ext_resource type="Texture2D" path="res://character/attack/attack_02.png" id="13_attack2"]
-[ext_resource type="Texture2D" path="res://character/attack/attack_03.png" id="14_attack3"]
-[ext_resource type="Texture2D" path="res://character/drink_aggressive/drink_aggressive_00.png" id="15_drink_aggressive0"]
-[ext_resource type="Texture2D" path="res://character/drink_aggressive/drink_aggressive_01.png" id="16_drink_aggressive1"]
-[ext_resource type="Texture2D" path="res://character/drink_aggressive/drink_aggressive_02.png" id="17_drink_aggressive2"]
-[ext_resource type="Texture2D" path="res://character/drink_aggressive/drink_aggressive_03.png" id="18_drink_aggressive3"]
+[ext_resource type="Texture2D" path="res://assets/characters/BaThuu/character/idle/idle_00.png" id="1_idle0"]
+[ext_resource type="Texture2D" path="res://assets/characters/BaThuu/character/idle/idle_01.png" id="2_idle1"]
+[ext_resource type="Texture2D" path="res://assets/characters/BaThuu/character/idle/idle_02.png" id="3_idle2"]
+[ext_resource type="Texture2D" path="res://assets/characters/BaThuu/character/idle/idle_03.png" id="4_idle3"]
+[ext_resource type="Texture2D" path="res://assets/characters/BaThuu/character/walk/walk_00.png" id="5_walk0"]
+[ext_resource type="Texture2D" path="res://assets/characters/BaThuu/character/walk/walk_01.png" id="6_walk1"]
+[ext_resource type="Texture2D" path="res://assets/characters/BaThuu/character/walk/walk_02.png" id="7_walk2"]
+[ext_resource type="Texture2D" path="res://assets/characters/BaThuu/character/walk/walk_03.png" id="8_walk3"]
+[ext_resource type="Texture2D" path="res://assets/characters/BaThuu/character/walk/walk_04.png" id="9_walk4"]
+[ext_resource type="Texture2D" path="res://assets/characters/BaThuu/character/walk/walk_05.png" id="10_walk5"]
+[ext_resource type="Texture2D" path="res://assets/characters/BaThuu/character/attack/attack_00.png" id="11_attack0"]
+[ext_resource type="Texture2D" path="res://assets/characters/BaThuu/character/attack/attack_01.png" id="12_attack1"]
+[ext_resource type="Texture2D" path="res://assets/characters/BaThuu/character/attack/attack_02.png" id="13_attack2"]
+[ext_resource type="Texture2D" path="res://assets/characters/BaThuu/character/attack/attack_03.png" id="14_attack3"]
+[ext_resource type="Texture2D" path="res://assets/characters/BaThuu/character/attack/attack_04.png" id="15_attack4"]
+[ext_resource type="Texture2D" path="res://assets/characters/BaThuu/character/attack/attack_05.png" id="16_attack5"]
+[ext_resource type="Texture2D" path="res://assets/characters/BaThuu/character/shout/shout_00.png" id="17_shout0"]
+[ext_resource type="Texture2D" path="res://assets/characters/BaThuu/character/shout/shout_01.png" id="18_shout1"]
+[ext_resource type="Texture2D" path="res://assets/characters/BaThuu/character/shout/shout_02.png" id="19_shout2"]
+[ext_resource type="Texture2D" path="res://assets/characters/BaThuu/character/shout/shout_03.png" id="20_shout3"]
+[ext_resource type="Texture2D" path="res://assets/characters/BaThuu/character/shout/shout_04.png" id="21_shout4"]
+[ext_resource type="Texture2D" path="res://assets/characters/BaThuu/character/shout/shout_05.png" id="22_shout5"]
 
 [resource]
 animations = [{
-"frames": [{"duration": 1.0, "texture": ExtResource("1_idle0")}, {"duration": 1.0, "texture": ExtResource("2_idle1")}, {"duration": 1.0, "texture": ExtResource("3_idle2")}, {"duration": 1.0, "texture": ExtResource("4_idle3")}],
+"frames": [{"duration": 1.0, "texture": ExtResource("1_idle0")}],
 "loop": true,
 "name": &"idle",
-"speed": 6.0
+"speed": 5.0
+}, {
+"frames": [{"duration": 1.0, "texture": ExtResource("2_idle1")}],
+"loop": true,
+"name": &"idle_side",
+"speed": 5.0
+}, {
+"frames": [{"duration": 1.0, "texture": ExtResource("3_idle2")}],
+"loop": true,
+"name": &"idle_back_right",
+"speed": 5.0
+}, {
+"frames": [{"duration": 1.0, "texture": ExtResource("4_idle3")}],
+"loop": true,
+"name": &"idle_back",
+"speed": 5.0
 }, {
 "frames": [{"duration": 1.0, "texture": ExtResource("5_walk0")}, {"duration": 1.0, "texture": ExtResource("6_walk1")}, {"duration": 1.0, "texture": ExtResource("7_walk2")}, {"duration": 1.0, "texture": ExtResource("8_walk3")}, {"duration": 1.0, "texture": ExtResource("9_walk4")}, {"duration": 1.0, "texture": ExtResource("10_walk5")}],
 "loop": true,
 "name": &"walk",
-"speed": 10.0
+"speed": 9.0
 }, {
-"frames": [{"duration": 1.0, "texture": ExtResource("11_attack0")}, {"duration": 1.0, "texture": ExtResource("12_attack1")}, {"duration": 1.0, "texture": ExtResource("13_attack2")}, {"duration": 1.0, "texture": ExtResource("14_attack3")}],
+"frames": [{"duration": 1.0, "texture": ExtResource("11_attack0")}, {"duration": 1.0, "texture": ExtResource("12_attack1")}, {"duration": 1.0, "texture": ExtResource("13_attack2")}, {"duration": 1.0, "texture": ExtResource("14_attack3")}, {"duration": 1.0, "texture": ExtResource("15_attack4")}, {"duration": 1.0, "texture": ExtResource("16_attack5")}],
 "loop": false,
 "name": &"attack",
 "speed": 10.0
 }, {
-"frames": [{"duration": 1.0, "texture": ExtResource("15_drink_aggressive0")}, {"duration": 1.0, "texture": ExtResource("16_drink_aggressive1")}, {"duration": 1.0, "texture": ExtResource("17_drink_aggressive2")}, {"duration": 1.0, "texture": ExtResource("18_drink_aggressive3")}],
+"frames": [{"duration": 1.0, "texture": ExtResource("17_shout0")}, {"duration": 1.0, "texture": ExtResource("18_shout1")}, {"duration": 1.0, "texture": ExtResource("19_shout2")}, {"duration": 1.0, "texture": ExtResource("20_shout3")}, {"duration": 1.0, "texture": ExtResource("21_shout4")}, {"duration": 1.0, "texture": ExtResource("22_shout5")}],
 "loop": true,
-"name": &"drink_aggressive",
-"speed": 6.0
+"name": &"shout",
+"speed": 8.0
 }]

@@ -1,0 +1,53 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" uid="uid://deckfelf7ggv" path="res://scenes/characters/Thu.tscn" id="1_thu"]
+[ext_resource type="Script" uid="uid://dqc76f0depbs3" path="res://scripts/characters/Thu.gd" id="2_thu_gd"]
+[ext_resource type="Texture2D" path="res://assets/backgrounds/chapter_01/forest_trail.png" id="3_bg"]
+[ext_resource type="Script" path="res://scripts/effects/room_atmosphere.gd" id="4_atmo"]
+[ext_resource type="Script" path="res://scripts/managers/trail.gd" id="5_mgr"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_top"]
+size = Vector2(1200, 360)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bot"]
+size = Vector2(1200, 150)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_exit"]
+size = Vector2(70, 220)
+
+[node name="ForestTrail" type="Node2D"]
+y_sort_enabled = true
+script = ExtResource("5_mgr")
+
+[node name="Background" type="Sprite2D" parent="."]
+z_index = -1
+position = Vector2(576, 324)
+scale = Vector2(0.857143, 0.857143)
+texture = ExtResource("3_bg")
+
+[node name="Thu" parent="." instance=ExtResource("1_thu")]
+position = Vector2(78, 412)
+scale = Vector2(0.82, 0.82)
+script = ExtResource("2_thu_gd")
+
+[node name="Bounds" type="StaticBody2D" parent="."]
+
+[node name="TopTrees" type="CollisionShape2D" parent="Bounds"]
+position = Vector2(576, 200)
+shape = SubResource("RectangleShape2D_top")
+
+[node name="BottomGrass" type="CollisionShape2D" parent="Bounds"]
+position = Vector2(576, 610)
+shape = SubResource("RectangleShape2D_bot")
+
+[node name="ExitToRiver" type="Area2D" parent="."]
+position = Vector2(1118, 435)
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ExitToRiver"]
+shape = SubResource("RectangleShape2D_exit")
+
+[node name="RoomAtmosphere" type="Node2D" parent="."]
+script = ExtResource("4_atmo")
+room_type = "trail"

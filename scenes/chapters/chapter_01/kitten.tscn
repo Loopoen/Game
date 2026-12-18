@@ -5,9 +5,30 @@
 [ext_resource type="Script" uid="uid://dqc76f0depbs3" path="res://scripts/characters/Thu.gd" id="4_thu"]
 [ext_resource type="PackedScene" uid="uid://dyoc0jn03f7by" path="res://scenes/characters/BaThu.tscn" id="5_ba"]
 [ext_resource type="Texture2D" uid="uid://d082kj8w7gnyb" path="res://assets/backgrounds/chapter_01/kitchen.png" id="5_r2c40"]
+[ext_resource type="Script" path="res://scripts/effects/room_atmosphere.gd" id="6_atmo"]
+[ext_resource type="PackedScene" path="res://scenes/characters/MeThu.tscn" id="7_methu"]
+[ext_resource type="Texture2D" path="res://assets/backgrounds/chapter_01/shadow_oval.png" id="10_ktex"]
+[ext_resource type="Texture2D" path="res://assets/backgrounds/chapter_01/furniture_kitchen/tu_chen_go.png" id="11_ktex"]
+[ext_resource type="Texture2D" path="res://assets/backgrounds/chapter_01/furniture_kitchen/ke_noi_chen.png" id="12_ktex"]
+[ext_resource type="Texture2D" path="res://assets/backgrounds/chapter_01/furniture_kitchen/bepcui_clean.png" id="13_ktex"]
+[ext_resource type="Texture2D" path="res://assets/backgrounds/chapter_01/items/24_thung_nuoc.png" id="14_ktex"]
+[ext_resource type="Texture2D" path="res://assets/backgrounds/chapter_01/furniture_kitchen/khu_rua_nuoc.png" id="15_ktex"]
+[ext_resource type="Texture2D" path="res://assets/backgrounds/chapter_01/furniture_kitchen/bep_ban_ghe_clean.png" id="16_ktex"]
+[ext_resource type="Texture2D" path="res://assets/backgrounds/chapter_01/furniture_kitchen/ban_thap_den_dau.png" id="17_ktex"]
+[ext_resource type="Texture2D" path="res://assets/backgrounds/chapter_01/items/19_tui_vai_lon.png" id="18_ktex"]
+[ext_resource type="Texture2D" path="res://assets/backgrounds/chapter_01/items/09_hu_lon.png" id="19_ktex"]
+[ext_resource type="Texture2D" path="res://assets/backgrounds/chapter_01/items/10_hu_mo_mieng_1.png" id="20_ktex"]
+[ext_resource type="Texture2D" path="res://assets/backgrounds/chapter_01/items/16_nia_det.png" id="21_ktex"]
+[ext_resource type="Texture2D" path="res://assets/backgrounds/chapter_01/items/25_thung_go.png" id="22_ktex"]
+[ext_resource type="Texture2D" path="res://assets/backgrounds/chapter_01/items/15_gio_co_nap.png" id="23_ktex"]
+[ext_resource type="Texture2D" path="res://assets/backgrounds/chapter_01/items/11_hu_dat_lon.png" id="24_ktex"]
+[ext_resource type="Texture2D" path="res://assets/backgrounds/chapter_01/items/02_chai_thuy_tinh.png" id="25_ktex"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_door"]
-size = Vector2(100, 40)
+size = Vector2(100, 44)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_escape"]
+size = Vector2(90, 108)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_r2c40"]
 size = Vector2(1758.9038, 426.69965)
@@ -18,16 +39,55 @@ size = Vector2(931.46185, 64.932594)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_tkplo"]
 size = Vector2(815.62024, 78.84664)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_prop_TuChenGo"]
+size = Vector2(72, 42)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_prop_KeNoiChen"]
+size = Vector2(74, 40)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_prop_BepCui"]
+size = Vector2(196, 56)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_prop_ThungHungDotTren"]
+size = Vector2(24, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_prop_KhuRuaNuoc"]
+size = Vector2(154, 66)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_prop_BanGheBep"]
+size = Vector2(146, 54)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_prop_BanThapDenDau"]
+size = Vector2(96, 38)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_prop_TuiGao"]
+size = Vector2(34, 22)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_prop_HuLon"]
+size = Vector2(34, 22)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_prop_HuMoMieng"]
+size = Vector2(28, 18)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_prop_ThungGo"]
+size = Vector2(28, 18)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_prop_HuDatPhai"]
+size = Vector2(34, 22)
 [node name="Kitten" type="Node2D" unique_id=289975275]
+y_sort_enabled = true
 script = ExtResource("3_mgr")
 
 [node name="Thu" parent="." unique_id=1606462338 instance=ExtResource("1_thu")]
-position = Vector2(531, 530)
+position = Vector2(531, 520)
 scale = Vector2(0.843, 0.842)
 script = ExtResource("4_thu")
 
 [node name="BaThu" parent="." unique_id=2128351981 instance=ExtResource("5_ba")]
 position = Vector2(620, 540)
+
+[node name="MeThu" parent="." instance=ExtResource("7_methu")]
+position = Vector2(408, 298)
 
 [node name="DoorHouse" type="Area2D" parent="." unique_id=1214444310]
 position = Vector2(531, 610)
@@ -36,6 +96,14 @@ collision_mask = 2
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="DoorHouse" unique_id=1413242894]
 shape = SubResource("RectangleShape2D_door")
+
+[node name="DoorEscape" type="Area2D" parent="."]
+position = Vector2(910, 400)
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DoorEscape"]
+shape = SubResource("RectangleShape2D_escape")
 
 [node name="Wall" type="StaticBody2D" parent="." unique_id=1925602444]
 position = Vector2(581.5, 333.00006)
@@ -71,3 +139,283 @@ z_index = -1
 position = Vector2(587.00006, 323.00003)
 scale = Vector2(0.43787202, 0.43055558)
 texture = ExtResource("5_r2c40")
+
+[node name="Props" type="Node2D" parent="."]
+y_sort_enabled = true
+
+[node name="TuChenGo" type="StaticBody2D" parent="Props"]
+position = Vector2(204.0, 284.0)
+
+[node name="Shadow" type="Sprite2D" parent="Props/TuChenGo"]
+z_index = -1
+position = Vector2(0, 50.0)
+scale = Vector2(0.720, 0.520)
+texture = ExtResource("10_ktex")
+
+[node name="Sprite" type="Sprite2D" parent="Props/TuChenGo"]
+modulate = Color(0.78, 0.74, 0.70, 1)
+position = Vector2(0, -18.0)
+scale = Vector2(0.4000, 0.4000)
+texture = ExtResource("11_ktex")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Props/TuChenGo"]
+position = Vector2(0, 32.0)
+shape = SubResource("RectangleShape2D_prop_TuChenGo")
+
+[node name="KeNoiChen" type="StaticBody2D" parent="Props"]
+position = Vector2(304.0, 274.0)
+
+[node name="Shadow" type="Sprite2D" parent="Props/KeNoiChen"]
+z_index = -1
+position = Vector2(0, 50.0)
+scale = Vector2(0.740, 0.520)
+texture = ExtResource("10_ktex")
+
+[node name="Sprite" type="Sprite2D" parent="Props/KeNoiChen"]
+modulate = Color(0.78, 0.74, 0.70, 1)
+position = Vector2(0, -18.0)
+scale = Vector2(0.4000, 0.4000)
+texture = ExtResource("12_ktex")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Props/KeNoiChen"]
+position = Vector2(0, 34.0)
+shape = SubResource("RectangleShape2D_prop_KeNoiChen")
+
+[node name="BepCui" type="StaticBody2D" parent="Props"]
+position = Vector2(532.0, 303.6)
+
+[node name="Shadow" type="Sprite2D" parent="Props/BepCui"]
+z_index = -1
+position = Vector2(0, 50.0)
+scale = Vector2(1.800, 0.850)
+texture = ExtResource("10_ktex")
+
+[node name="Sprite" type="Sprite2D" parent="Props/BepCui"]
+modulate = Color(0.90, 0.85, 0.80, 1)
+position = Vector2(0, -11.6)
+scale = Vector2(0.4400, 0.4400)
+texture = ExtResource("13_ktex")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Props/BepCui"]
+position = Vector2(0, 24.0)
+shape = SubResource("RectangleShape2D_prop_BepCui")
+
+[node name="ThungHungDotTren" type="StaticBody2D" parent="Props"]
+position = Vector2(700.0, 264.1)
+
+[node name="Shadow" type="Sprite2D" parent="Props/ThungHungDotTren"]
+z_index = -1
+position = Vector2(0, 50.0)
+scale = Vector2(0.360, 0.240)
+texture = ExtResource("10_ktex")
+
+[node name="Sprite" type="Sprite2D" parent="Props/ThungHungDotTren"]
+modulate = Color(0.76, 0.76, 0.80, 1)
+position = Vector2(0, 27.9)
+scale = Vector2(0.2600, 0.2600)
+texture = ExtResource("14_ktex")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Props/ThungHungDotTren"]
+position = Vector2(0, 45.0)
+shape = SubResource("RectangleShape2D_prop_ThungHungDotTren")
+
+[node name="KhuRuaNuoc" type="StaticBody2D" parent="Props"]
+position = Vector2(816.0, 306.8)
+
+[node name="Shadow" type="Sprite2D" parent="Props/KhuRuaNuoc"]
+z_index = -1
+position = Vector2(0, 50.0)
+scale = Vector2(1.500, 0.820)
+texture = ExtResource("10_ktex")
+
+[node name="Sprite" type="Sprite2D" parent="Props/KhuRuaNuoc"]
+modulate = Color(0.76, 0.74, 0.72, 1)
+position = Vector2(0, -10.8)
+scale = Vector2(0.3500, 0.3500)
+texture = ExtResource("15_ktex")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Props/KhuRuaNuoc"]
+position = Vector2(0, 18.0)
+shape = SubResource("RectangleShape2D_prop_KhuRuaNuoc")
+
+[node name="BanGheBep" type="StaticBody2D" parent="Props"]
+position = Vector2(286.0, 465.0)
+
+[node name="Shadow" type="Sprite2D" parent="Props/BanGheBep"]
+z_index = -1
+position = Vector2(0, 50.0)
+scale = Vector2(1.550, 0.880)
+texture = ExtResource("10_ktex")
+
+[node name="Sprite" type="Sprite2D" parent="Props/BanGheBep"]
+modulate = Color(0.78, 0.74, 0.70, 1)
+position = Vector2(0, -13.0)
+scale = Vector2(0.4000, 0.4000)
+texture = ExtResource("16_ktex")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Props/BanGheBep"]
+position = Vector2(0, 24.0)
+shape = SubResource("RectangleShape2D_prop_BanGheBep")
+
+[node name="BanThapDenDau" type="StaticBody2D" parent="Props"]
+position = Vector2(852.0, 511.4)
+
+[node name="Shadow" type="Sprite2D" parent="Props/BanThapDenDau"]
+z_index = -1
+position = Vector2(0, 50.0)
+scale = Vector2(0.950, 0.580)
+texture = ExtResource("10_ktex")
+
+[node name="Sprite" type="Sprite2D" parent="Props/BanThapDenDau"]
+modulate = Color(0.86, 0.82, 0.78, 1)
+position = Vector2(0, -3.4)
+scale = Vector2(0.3800, 0.3800)
+texture = ExtResource("17_ktex")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Props/BanThapDenDau"]
+position = Vector2(0, 34.0)
+shape = SubResource("RectangleShape2D_prop_BanThapDenDau")
+
+[node name="TuiGao" type="StaticBody2D" parent="Props"]
+position = Vector2(156.0, 508.4)
+
+[node name="Shadow" type="Sprite2D" parent="Props/TuiGao"]
+z_index = -1
+position = Vector2(0, 50.0)
+scale = Vector2(0.460, 0.320)
+texture = ExtResource("10_ktex")
+
+[node name="Sprite" type="Sprite2D" parent="Props/TuiGao"]
+modulate = Color(0.74, 0.70, 0.66, 1)
+position = Vector2(0, 23.6)
+scale = Vector2(0.3100, 0.3100)
+texture = ExtResource("18_ktex")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Props/TuiGao"]
+position = Vector2(0, 42.0)
+shape = SubResource("RectangleShape2D_prop_TuiGao")
+
+[node name="HuLon" type="StaticBody2D" parent="Props"]
+position = Vector2(212.0, 529.7)
+
+[node name="Shadow" type="Sprite2D" parent="Props/HuLon"]
+z_index = -1
+position = Vector2(0, 50.0)
+scale = Vector2(0.420, 0.300)
+texture = ExtResource("10_ktex")
+
+[node name="Sprite" type="Sprite2D" parent="Props/HuLon"]
+modulate = Color(0.74, 0.70, 0.66, 1)
+position = Vector2(0, 24.3)
+scale = Vector2(0.2900, 0.2900)
+texture = ExtResource("19_ktex")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Props/HuLon"]
+position = Vector2(0, 42.0)
+shape = SubResource("RectangleShape2D_prop_HuLon")
+
+[node name="HuMoMieng" type="StaticBody2D" parent="Props"]
+position = Vector2(266.0, 533.4)
+
+[node name="Shadow" type="Sprite2D" parent="Props/HuMoMieng"]
+z_index = -1
+position = Vector2(0, 50.0)
+scale = Vector2(0.340, 0.240)
+texture = ExtResource("10_ktex")
+
+[node name="Sprite" type="Sprite2D" parent="Props/HuMoMieng"]
+modulate = Color(0.74, 0.70, 0.66, 1)
+position = Vector2(0, 28.6)
+scale = Vector2(0.2700, 0.2700)
+texture = ExtResource("20_ktex")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Props/HuMoMieng"]
+position = Vector2(0, 44.0)
+shape = SubResource("RectangleShape2D_prop_HuMoMieng")
+
+[node name="NiaDet" type="Node2D" parent="Props"]
+position = Vector2(338.0, 529.3)
+
+[node name="Shadow" type="Sprite2D" parent="Props/NiaDet"]
+z_index = -1
+position = Vector2(0, 50.0)
+scale = Vector2(0.420, 0.260)
+texture = ExtResource("10_ktex")
+
+[node name="Sprite" type="Sprite2D" parent="Props/NiaDet"]
+modulate = Color(0.74, 0.70, 0.66, 1)
+position = Vector2(0, 32.7)
+scale = Vector2(0.2900, 0.2900)
+texture = ExtResource("21_ktex")
+
+[node name="ThungGo" type="StaticBody2D" parent="Props"]
+position = Vector2(726.0, 525.2)
+
+[node name="Shadow" type="Sprite2D" parent="Props/ThungGo"]
+z_index = -1
+position = Vector2(0, 50.0)
+scale = Vector2(0.420, 0.300)
+texture = ExtResource("10_ktex")
+
+[node name="Sprite" type="Sprite2D" parent="Props/ThungGo"]
+modulate = Color(0.74, 0.72, 0.70, 1)
+position = Vector2(0, 22.8)
+scale = Vector2(0.2900, 0.2900)
+texture = ExtResource("22_ktex")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Props/ThungGo"]
+position = Vector2(0, 44.0)
+shape = SubResource("RectangleShape2D_prop_ThungGo")
+
+[node name="GioCoNap" type="Node2D" parent="Props"]
+position = Vector2(826.0, 536.0)
+
+[node name="Shadow" type="Sprite2D" parent="Props/GioCoNap"]
+z_index = -1
+position = Vector2(0, 50.0)
+scale = Vector2(0.440, 0.280)
+texture = ExtResource("10_ktex")
+
+[node name="Sprite" type="Sprite2D" parent="Props/GioCoNap"]
+modulate = Color(0.74, 0.70, 0.66, 1)
+position = Vector2(0, 28.0)
+scale = Vector2(0.2800, 0.2800)
+texture = ExtResource("23_ktex")
+
+[node name="HuDatPhai" type="StaticBody2D" parent="Props"]
+position = Vector2(932.0, 525.0)
+
+[node name="Shadow" type="Sprite2D" parent="Props/HuDatPhai"]
+z_index = -1
+position = Vector2(0, 50.0)
+scale = Vector2(0.420, 0.280)
+texture = ExtResource("10_ktex")
+
+[node name="Sprite" type="Sprite2D" parent="Props/HuDatPhai"]
+modulate = Color(0.74, 0.70, 0.66, 1)
+position = Vector2(0, 27.0)
+scale = Vector2(0.3100, 0.3100)
+texture = ExtResource("24_ktex")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Props/HuDatPhai"]
+position = Vector2(0, 42.0)
+shape = SubResource("RectangleShape2D_prop_HuDatPhai")
+
+[node name="ChaiRuouBep" type="Node2D" parent="Props"]
+position = Vector2(376.0, 458.7)
+
+[node name="Shadow" type="Sprite2D" parent="Props/ChaiRuouBep"]
+z_index = -1
+position = Vector2(0, 50.0)
+scale = Vector2(0.180, 0.140)
+texture = ExtResource("10_ktex")
+
+[node name="Sprite" type="Sprite2D" parent="Props/ChaiRuouBep"]
+modulate = Color(0.78, 0.78, 0.76, 1)
+position = Vector2(0, 37.3)
+scale = Vector2(0.2200, 0.2200)
+texture = ExtResource("25_ktex")
+
+[node name="RoomAtmosphere" type="Node2D" parent="."]
+script = ExtResource("6_atmo")
+room_type = "kitchen"

@@ -1,0 +1,58 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" uid="uid://deckfelf7ggv" path="res://scenes/characters/Thu.tscn" id="1_thu"]
+[ext_resource type="Script" uid="uid://dqc76f0depbs3" path="res://scripts/characters/Thu.gd" id="2_thu_gd"]
+[ext_resource type="Texture2D" path="res://assets/backgrounds/chapter_01/riverbank.png" id="3_bg"]
+[ext_resource type="Script" path="res://scripts/effects/room_atmosphere.gd" id="4_atmo"]
+[ext_resource type="Script" path="res://scripts/managers/river.gd" id="5_mgr"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_edge"]
+radius = 86.0
+
+[node name="Riverbank" type="Node2D"]
+y_sort_enabled = true
+script = ExtResource("5_mgr")
+
+[node name="Background" type="Sprite2D" parent="."]
+z_index = -1
+position = Vector2(576, 324)
+scale = Vector2(0.857143, 0.857143)
+texture = ExtResource("3_bg")
+
+[node name="Thu" parent="." instance=ExtResource("1_thu")]
+position = Vector2(185, 340)
+scale = Vector2(0.80, 0.80)
+script = ExtResource("2_thu_gd")
+
+[node name="Bounds" type="StaticBody2D" parent="."]
+
+[node name="WaterBarrier" type="CollisionPolygon2D" parent="Bounds"]
+polygon = PackedVector2Array(375, 250, 465, 355, 570, 445, 725, 515, 920, 648, 1152, 648, 1152, 0, 375, 0)
+
+[node name="TopLeftTrees" type="CollisionPolygon2D" parent="Bounds"]
+polygon = PackedVector2Array(0, 0, 375, 0, 375, 250, 145, 285, 0, 315)
+
+[node name="LeftBushes" type="CollisionPolygon2D" parent="Bounds"]
+polygon = PackedVector2Array(0, 315, 115, 420, 195, 550, 260, 648, 0, 648)
+
+[node name="BottomEdge" type="CollisionPolygon2D" parent="Bounds"]
+polygon = PackedVector2Array(0, 622, 1152, 622, 1152, 660, 0, 660)
+
+[node name="RiverEdgeZone" type="Area2D" parent="."]
+position = Vector2(548, 492)
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RiverEdgeZone"]
+shape = SubResource("CircleShape2D_edge")
+
+[node name="RoomAtmosphere" type="Node2D" parent="."]
+script = ExtResource("4_atmo")
+room_type = "river"
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(576, 324)
+limit_left = 0
+limit_top = 0
+limit_right = 1152
+limit_bottom = 648
