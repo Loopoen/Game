@@ -4,7 +4,7 @@ const DialogBox := preload("res://scripts/ui/dialog_box.gd")
 
 const RIVER_MONOLOGUE := [
 	{"name": "Thu", "text": "Mưa lạnh quá... hai bàn chân trần rớm máu hết rồi..."},
-	{"name": "Thu", "text": "Ba nói nếu con quay về ba sẽ giết con... Mẹ thì chỉ biết ngồi thụp khóc bên bếp củi..."},
+	{"name": "Thu", "text": "Ba nói nếu con dám quay về ba sẽ đánh gãy chân... Mẹ thì chỉ biết ngồi thụp khóc bên bếp củi..."},
 	{"name": "Thu", "text": "Con mệt mỏi lắm rồi... không còn sức chạy nữa..."},
 	{"name": "Thu", "text": "Ước gì có ai đó... đến cứu con ra khỏi tất cả sự mệt mỏi này..."},
 ]
@@ -109,6 +109,13 @@ func _build_hud() -> void:
 	sub.add_theme_font_size_override("font_size", 18)
 	sub.add_theme_color_override("font_color", Color(0.76, 0.84, 0.94))
 	vbox.add_child(sub)
+
+	var next_ch := Label.new()
+	next_ch.text = "[Nhấn Space / Enter hoặc Click để sang Chương 2]"
+	next_ch.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	next_ch.add_theme_font_size_override("font_size", 16)
+	next_ch.add_theme_color_override("font_color", Color(1.0, 0.92, 0.56))
+	vbox.add_child(next_ch)
 
 	var replay := Label.new()
 	replay.text = "[Nhấn R để chơi lại Chương 1]"
@@ -248,11 +255,19 @@ func _on_monologue_finished() -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if ending_done and event is InputEventKey and event.pressed and not event.echo:
+	if not ending_done:
+		return
+	if event is InputEventKey and event.pressed and not event.echo:
 		if event.physical_keycode == KEY_R:
 			ending_done = false
 			SceneTransition.reset_chapter_01()
 			SceneTransition.change_scene("res://scenes/chapters/chapter_01/kitten.tscn", 0.8)
+		elif event.physical_keycode in [KEY_SPACE, KEY_ENTER, KEY_E]:
+			ending_done = false
+			SceneTransition.start_chapter_02()
+	elif event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
+		ending_done = false
+		SceneTransition.start_chapter_02()
 
 
 class _TearCanvas extends Node2D:

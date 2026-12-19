@@ -1,0 +1,90 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" uid="uid://deckfelf7ggv" path="res://scenes/characters/Thu.tscn" id="1_thu"]
+[ext_resource type="Script" uid="uid://dqc76f0depbs3" path="res://scripts/characters/Thu.gd" id="2_thu_gd"]
+[ext_resource type="Texture2D" path="res://assets/backgrounds/chapter_01/riverbank.png" id="3_bg"]
+[ext_resource type="Script" path="res://scripts/effects/room_atmosphere.gd" id="4_atmo"]
+[ext_resource type="Script" path="res://scripts/managers/ch2_river.gd" id="5_mgr"]
+[ext_resource type="Texture2D" path="res://assets/characters/WaterEntity/pixel/ghost_01.png" id="6_g01"]
+[ext_resource type="Texture2D" path="res://assets/characters/WaterEntity/pixel/ghost_02.png" id="7_g02"]
+[ext_resource type="Texture2D" path="res://assets/characters/WaterEntity/pixel/ghost_03.png" id="8_g03"]
+[ext_resource type="Texture2D" path="res://assets/characters/WaterEntity/pixel/ghost_04.png" id="9_g04"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_entity"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("6_g01")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_g02")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_g03")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_g04")
+}],
+"loop": true,
+"name": &"haunt",
+"speed": 3.4
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_exit"]
+size = Vector2(90, 260)
+
+[node name="Ch2River" type="Node2D"]
+y_sort_enabled = true
+script = ExtResource("5_mgr")
+
+[node name="Background" type="Sprite2D" parent="."]
+z_index = -1
+position = Vector2(576, 324)
+scale = Vector2(0.857143, 0.857143)
+texture = ExtResource("3_bg")
+
+[node name="WaterEntity" type="AnimatedSprite2D" parent="."]
+visible = false
+z_index = 2
+position = Vector2(796, 424)
+scale = Vector2(0.42, 0.42)
+sprite_frames = SubResource("SpriteFrames_entity")
+animation = &"haunt"
+
+[node name="Thu" parent="." instance=ExtResource("1_thu")]
+position = Vector2(522, 464)
+scale = Vector2(0.80, 0.80)
+script = ExtResource("2_thu_gd")
+
+[node name="Bounds" type="StaticBody2D" parent="."]
+
+[node name="WaterBarrier" type="CollisionPolygon2D" parent="Bounds"]
+polygon = PackedVector2Array(375, 250, 465, 355, 570, 445, 725, 515, 920, 648, 1152, 648, 1152, 0, 375, 0)
+
+[node name="TopLeftTrees" type="CollisionPolygon2D" parent="Bounds"]
+polygon = PackedVector2Array(0, 0, 375, 0, 375, 250, 145, 285, 0, 315)
+
+[node name="LeftBushes" type="CollisionPolygon2D" parent="Bounds"]
+polygon = PackedVector2Array(0, 315, 115, 420, 195, 550, 260, 648, 0, 648)
+
+[node name="BottomEdge" type="CollisionPolygon2D" parent="Bounds"]
+polygon = PackedVector2Array(0, 622, 1152, 622, 1152, 660, 0, 660)
+
+[node name="ExitToRoad" type="Area2D" parent="."]
+position = Vector2(125, 340)
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ExitToRoad"]
+shape = SubResource("RectangleShape2D_exit")
+
+[node name="RoomAtmosphere" type="Node2D" parent="."]
+script = ExtResource("4_atmo")
+room_type = "river"
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(576, 324)
+limit_left = 0
+limit_top = 0
+limit_right = 1152
+limit_bottom = 648

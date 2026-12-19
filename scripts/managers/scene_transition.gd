@@ -25,6 +25,12 @@ func reset_chapter_01() -> void:
 	returning_from_kitchen = false
 
 
+func start_chapter_02() -> void:
+	story_phase = "chapter_02"
+	returning_from_kitchen = false
+	change_scene("res://scenes/chapters/chapter_02/ch2_river.tscn", 0.85)
+
+
 func change_scene(path: String, duration := 0.5) -> void:
 	if busy:
 		return

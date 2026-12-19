@@ -3,15 +3,15 @@ extends Node2D
 const DialogBox := preload("res://scripts/ui/dialog_box.gd")
 
 const DOOR_BANG_DIALOG := [
-	{"name": "Ba Thu (ngoài cửa)", "text": "RẦM!! Mở cửa ra! Con ranh kia điếc rồi hả?! Tao về tới nhà mà cửa đóng then cài thế này à?!"},
-	{"name": "Thu", "text": "Chết rồi... ba lại uống rượu say về nữa rồi..."},
+	{"name": "Ba Thu (ngoài cửa)", "text": "RẦM!! Đập cho tan cửa bây giờ! Con ranh kia chết đâu rồi hả?! Tao về tới ngõ mà mày dám đóng kín cửa nhốt tao ngoài mưa à?!"},
+	{"name": "Thu", "text": "Thôi chết rồi… ba lại uống say mèm về nữa rồi… tay chân mình run quá…"},
 ]
 
 const INTRO_DIALOG := [
-	{"name": "Ba Thu", "text": "Con ranh này! Mày còn dám cãi tao nữa hả?!"},
-	{"name": "Thu", "text": "Con xin ba... đau quá ba ơi, con không làm gì sai cả..."},
-	{"name": "Ba Thu", "text": "Cút khỏi mắt tao! Mày mà bước chân ra khỏi nhà này rồi còn dám quay về thì tao giết chết!"},
-	{"name": "Thu", "text": "Mẹ ơi... con phải chạy xuống bếp mở cửa sau trốn thôi..."},
+	{"name": "Ba Thu", "text": "Con ranh mất dạy! Tao gọi khản cổ mà mày giả điếc đứng đó hả?! Nuôi mày tốn cơm tốn gạo mà mở cái cửa cũng không xong!"},
+	{"name": "Thu", "text": "Á…!! Con xin ba… đau quá ba ơi… con đang quét nhà nên không nghe kịp… lần sau con chạy ra mở liền mà ba…"},
+	{"name": "Ba Thu", "text": "Còn dám mở miệng cãi?! Lần sau cái đầu mày! Không đập cho mày một trận nhớ đời thì mày leo lên đầu tao ngồi luôn à?!"},
+	{"name": "Thu", "text": "Ba ơi tha cho con… đau quá… mẹ ơi cứu con với…!!"},
 ]
 
 var dialog: CanvasLayer
@@ -235,7 +235,7 @@ func _shake_camera(intensity: float, duration: float) -> void:
 func _trigger_drunk_dad_arrival() -> void:
 	girl.control_enabled = false
 	girl.animated_sprite.flip_h = false
-	girl.animated_sprite.play("idle")
+	girl.animated_sprite.play("scared")
 
 	# 3 heavy bangs at the front door!
 	for bang_text in ["RẦM!", "RẦM!!", "RẦM!!!"]:

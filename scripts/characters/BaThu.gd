@@ -18,11 +18,24 @@ var staggered := false
 var cooldown := 0.0
 
 @onready var animated_sprite: AnimatedSprite2D = $AnimatedSprite2D
+@onready var body_collision: CollisionShape2D = $CollisionShape2D
 
 
 func _ready() -> void:
 	collision_mask = 0
 	animated_sprite.play("idle")
+	_sync_collision_with_visibility()
+
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_VISIBILITY_CHANGED:
+		_sync_collision_with_visibility()
+
+
+func _sync_collision_with_visibility() -> void:
+	collision_layer = 1 if visible else 0
+	if body_collision:
+		body_collision.set_deferred("disabled", not visible)
 
 
 func _physics_process(delta: float) -> void:

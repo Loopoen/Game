@@ -4,26 +4,26 @@
 [ext_resource type="PackedScene" uid="uid://deckfelf7ggv" path="res://scenes/characters/Thu.tscn" id="3_koo0i"]
 [ext_resource type="Script" uid="uid://dqc76f0depbs3" path="res://scripts/characters/Thu.gd" id="5_a07ya"]
 [ext_resource type="Texture2D" uid="uid://cwxrslae2wcax" path="res://assets/backgrounds/chapter_01/House.jpeg" id="5_vjytj"]
-[ext_resource type="Script" uid="uid://2b3lklqhegqq" path="res://scripts/managers/chapter_01.gd" id="6_mgr01"]
-[ext_resource type="Script" path="res://scripts/effects/room_atmosphere.gd" id="7_atmo"]
-[ext_resource type="Texture2D" path="res://assets/backgrounds/chapter_01/shadow_oval.png" id="10_tex"]
-[ext_resource type="Texture2D" path="res://assets/backgrounds/chapter_01/items/29_day_phoi_quan_ao.png" id="11_tex"]
-[ext_resource type="Texture2D" uid="uid://doiafsoifjjji" path="res://assets/backgrounds/chapter_01/furniture/01_giuong_go.png" id="6_hq8mr"]
-[ext_resource type="Texture2D" path="res://assets/backgrounds/chapter_01/furniture/02_tu_dau_giuong.png" id="12_tex"]
 [ext_resource type="Texture2D" uid="uid://crim2n7fbr3gy" path="res://assets/backgrounds/chapter_01/furniture/03_ban_tho.png" id="6_awqnq"]
-[ext_resource type="Texture2D" path="res://assets/backgrounds/chapter_01/furniture/07_tu_che.png" id="13_tex"]
-[ext_resource type="Texture2D" path="res://assets/backgrounds/chapter_01/furniture/04_ban_an_go.png" id="14_tex"]
-[ext_resource type="Texture2D" path="res://assets/backgrounds/chapter_01/items/02_chai_thuy_tinh.png" id="15_tex"]
-[ext_resource type="Texture2D" path="res://assets/backgrounds/chapter_01/furniture/06_ghe_dai_go.png" id="16_tex"]
-[ext_resource type="Texture2D" path="res://assets/backgrounds/chapter_01/furniture/05_ghe_dau_da.png" id="17_tex"]
-[ext_resource type="Texture2D" path="res://assets/backgrounds/chapter_01/items/23_giay_gap.png" id="18_tex"]
-[ext_resource type="Texture2D" path="res://assets/backgrounds/chapter_01/items/19_tui_vai_lon.png" id="19_tex"]
-[ext_resource type="Texture2D" path="res://assets/backgrounds/chapter_01/items/20_goi_hang.png" id="20_tex"]
-[ext_resource type="Texture2D" path="res://assets/backgrounds/chapter_01/items/26_cuoc.png" id="21_tex"]
-[ext_resource type="Texture2D" path="res://assets/backgrounds/chapter_01/items/28_hop_go.png" id="22_tex"]
-[ext_resource type="Texture2D" path="res://assets/backgrounds/chapter_01/items/14_gio_lon.png" id="23_tex"]
-[ext_resource type="Texture2D" path="res://assets/backgrounds/chapter_01/items/24_thung_nuoc.png" id="24_tex"]
-[ext_resource type="Texture2D" path="res://assets/backgrounds/chapter_01/items/11_hu_dat_lon.png" id="25_tex"]
+[ext_resource type="Texture2D" uid="uid://doiafsoifjjji" path="res://assets/backgrounds/chapter_01/furniture/01_giuong_go.png" id="6_hq8mr"]
+[ext_resource type="Script" uid="uid://2b3lklqhegqq" path="res://scripts/managers/chapter_01.gd" id="6_mgr01"]
+[ext_resource type="Script" uid="uid://cf4mwtsx4m4sf" path="res://scripts/effects/room_atmosphere.gd" id="7_atmo"]
+[ext_resource type="Texture2D" uid="uid://cv4sxg5be0rf1" path="res://assets/backgrounds/chapter_01/shadow_oval.png" id="10_tex"]
+[ext_resource type="Texture2D" uid="uid://dtpufcxi8x0no" path="res://assets/backgrounds/chapter_01/items/29_day_phoi_quan_ao.png" id="11_tex"]
+[ext_resource type="Texture2D" uid="uid://cfvrupmj2lhoa" path="res://assets/backgrounds/chapter_01/furniture/02_tu_dau_giuong.png" id="12_tex"]
+[ext_resource type="Texture2D" uid="uid://clrbivu38a3td" path="res://assets/backgrounds/chapter_01/furniture/07_tu_che.png" id="13_tex"]
+[ext_resource type="Texture2D" uid="uid://bpo3taf3s7fjk" path="res://assets/backgrounds/chapter_01/furniture/04_ban_an_go.png" id="14_tex"]
+[ext_resource type="Texture2D" uid="uid://c171ohfuwocc7" path="res://assets/backgrounds/chapter_01/items/02_chai_thuy_tinh.png" id="15_tex"]
+[ext_resource type="Texture2D" uid="uid://dquk7pllly06g" path="res://assets/backgrounds/chapter_01/furniture/06_ghe_dai_go.png" id="16_tex"]
+[ext_resource type="Texture2D" uid="uid://bwyr8jsjno4k1" path="res://assets/backgrounds/chapter_01/furniture/05_ghe_dau_da.png" id="17_tex"]
+[ext_resource type="Texture2D" uid="uid://bo30k4togndxq" path="res://assets/backgrounds/chapter_01/items/23_giay_gap.png" id="18_tex"]
+[ext_resource type="Texture2D" uid="uid://d332cso053ics" path="res://assets/backgrounds/chapter_01/items/19_tui_vai_lon.png" id="19_tex"]
+[ext_resource type="Texture2D" uid="uid://ck2ctluaqsctq" path="res://assets/backgrounds/chapter_01/items/20_goi_hang.png" id="20_tex"]
+[ext_resource type="Texture2D" uid="uid://b1iavoaqhih36" path="res://assets/backgrounds/chapter_01/items/26_cuoc.png" id="21_tex"]
+[ext_resource type="Texture2D" uid="uid://sty3dedcgtjp" path="res://assets/backgrounds/chapter_01/items/28_hop_go.png" id="22_tex"]
+[ext_resource type="Texture2D" uid="uid://bwffqf3yqofhd" path="res://assets/backgrounds/chapter_01/items/14_gio_lon.png" id="23_tex"]
+[ext_resource type="Texture2D" uid="uid://cnn5qcyoqnttx" path="res://assets/backgrounds/chapter_01/items/24_thung_nuoc.png" id="24_tex"]
+[ext_resource type="Texture2D" uid="uid://7qeus2ryc0dw" path="res://assets/backgrounds/chapter_01/items/11_hu_dat_lon.png" id="25_tex"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_floor"]
 size = Vector2(345.25, 30)
@@ -50,7 +50,7 @@ size = Vector2(118, 118)
 size = Vector2(50, 34)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_prop_BanTho"]
-size = Vector2(90, 34)
+size = Vector2(88, 28)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_prop_TuChe"]
 size = Vector2(68, 38)
@@ -84,6 +84,7 @@ size = Vector2(28, 18)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_prop_HuDatGoc"]
 size = Vector2(34, 22)
+
 [node name="Chapter01" type="Node2D" unique_id=1442517995]
 y_sort_enabled = true
 script = ExtResource("6_mgr01")
@@ -150,354 +151,352 @@ collision_mask = 2
 [node name="CollisionShape2D" type="CollisionShape2D" parent="DoorKitchen" unique_id=372798174]
 shape = SubResource("RectangleShape2D_door")
 
-[node name="Props" type="Node2D" parent="."]
+[node name="Props" type="Node2D" parent="." unique_id=1360848019]
 y_sort_enabled = true
 
-[node name="DayPhoiQuanAo" type="Node2D" parent="Props"]
-position = Vector2(268.0, 178.0)
+[node name="DayPhoiQuanAo" type="Node2D" parent="Props" unique_id=881245647]
 z_index = -1
+position = Vector2(268, 178)
 
-[node name="Sprite" type="Sprite2D" parent="Props/DayPhoiQuanAo"]
+[node name="Sprite" type="Sprite2D" parent="Props/DayPhoiQuanAo" unique_id=2106490936]
 modulate = Color(0.72, 0.68, 0.66, 1)
-position = Vector2(0, 0.0)
-scale = Vector2(0.2800, 0.2800)
+scale = Vector2(0.28, 0.28)
 texture = ExtResource("11_tex")
 
-[node name="GiuongGo" type="StaticBody2D" parent="Props"]
-position = Vector2(216.0, 364.1)
+[node name="GiuongGo" type="StaticBody2D" parent="Props" unique_id=2065735879]
+position = Vector2(216, 364.1)
 
-[node name="Shadow" type="Sprite2D" parent="Props/GiuongGo"]
+[node name="Shadow" type="Sprite2D" parent="Props/GiuongGo" unique_id=2126724836]
 z_index = -1
-position = Vector2(0, 50.0)
-scale = Vector2(1.300, 1.800)
+position = Vector2(0, 50)
+scale = Vector2(1.3, 1.8)
 texture = ExtResource("10_tex")
 
-[node name="Sprite" type="Sprite2D" parent="Props/GiuongGo"]
+[node name="Sprite" type="Sprite2D" parent="Props/GiuongGo" unique_id=1904336761]
 modulate = Color(0.86, 0.82, 0.78, 1)
 position = Vector2(0, -28.1)
-scale = Vector2(0.3600, 0.3600)
+scale = Vector2(0.36, 0.36)
 texture = ExtResource("6_hq8mr")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Props/GiuongGo"]
-position = Vector2(0, -8.0)
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Props/GiuongGo" unique_id=198708979]
+position = Vector2(0, -8)
 shape = SubResource("RectangleShape2D_prop_GiuongGo")
 
-[node name="TuDauGiuong" type="StaticBody2D" parent="Props"]
-position = Vector2(334.0, 279.7)
+[node name="TuDauGiuong" type="StaticBody2D" parent="Props" unique_id=1745381481]
+position = Vector2(334, 279.7)
 
-[node name="Shadow" type="Sprite2D" parent="Props/TuDauGiuong"]
+[node name="Shadow" type="Sprite2D" parent="Props/TuDauGiuong" unique_id=70176]
 z_index = -1
-position = Vector2(0, 50.0)
-scale = Vector2(0.650, 0.600)
+position = Vector2(0, 50)
+scale = Vector2(0.65, 0.6)
 texture = ExtResource("10_tex")
 
-[node name="Sprite" type="Sprite2D" parent="Props/TuDauGiuong"]
-modulate = Color(0.94, 0.90, 0.86, 1)
+[node name="Sprite" type="Sprite2D" parent="Props/TuDauGiuong" unique_id=1158644172]
+modulate = Color(0.94, 0.9, 0.86, 1)
 position = Vector2(0, 6.3)
-scale = Vector2(0.4200, 0.4200)
+scale = Vector2(0.42, 0.42)
 texture = ExtResource("12_tex")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Props/TuDauGiuong"]
-position = Vector2(0, 36.0)
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Props/TuDauGiuong" unique_id=269553764]
+position = Vector2(0, 36)
 shape = SubResource("RectangleShape2D_prop_TuDauGiuong")
 
-[node name="BanTho" type="StaticBody2D" parent="Props"]
-position = Vector2(756.0, 265.9)
+[node name="BanTho" type="StaticBody2D" parent="Props" unique_id=1950862127]
+position = Vector2(756, 265.9)
 
-[node name="Shadow" type="Sprite2D" parent="Props/BanTho"]
+[node name="Shadow" type="Sprite2D" parent="Props/BanTho" unique_id=1539950348]
 z_index = -1
-position = Vector2(0, 50.0)
-scale = Vector2(0.950, 0.650)
+position = Vector2(0, 50)
+scale = Vector2(0.95, 0.65)
 texture = ExtResource("10_tex")
 
-[node name="Sprite" type="Sprite2D" parent="Props/BanTho"]
-modulate = Color(0.84, 0.80, 0.78, 1)
+[node name="Sprite" type="Sprite2D" parent="Props/BanTho" unique_id=1954555178]
+modulate = Color(0.84, 0.8, 0.78, 1)
 position = Vector2(0, -5.9)
-scale = Vector2(0.3900, 0.3900)
+scale = Vector2(0.39, 0.39)
 texture = ExtResource("6_awqnq")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Props/BanTho"]
-position = Vector2(0, 36.0)
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Props/BanTho" unique_id=1489754463]
+position = Vector2(0, 22)
 shape = SubResource("RectangleShape2D_prop_BanTho")
 
-[node name="TuChe" type="StaticBody2D" parent="Props"]
-position = Vector2(876.0, 297.0)
+[node name="TuChe" type="StaticBody2D" parent="Props" unique_id=1190181781]
+position = Vector2(876, 297)
 
-[node name="Shadow" type="Sprite2D" parent="Props/TuChe"]
+[node name="Shadow" type="Sprite2D" parent="Props/TuChe" unique_id=2116273554]
 z_index = -1
-position = Vector2(0, 50.0)
-scale = Vector2(0.750, 0.600)
+position = Vector2(0, 50)
+scale = Vector2(0.75, 0.6)
 texture = ExtResource("10_tex")
 
-[node name="Sprite" type="Sprite2D" parent="Props/TuChe"]
-modulate = Color(0.80, 0.77, 0.75, 1)
-position = Vector2(0, -1.0)
-scale = Vector2(0.4300, 0.4300)
+[node name="Sprite" type="Sprite2D" parent="Props/TuChe" unique_id=1089576345]
+modulate = Color(0.8, 0.77, 0.75, 1)
+position = Vector2(0, -1)
+scale = Vector2(0.43, 0.43)
 texture = ExtResource("13_tex")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Props/TuChe"]
-position = Vector2(0, 34.0)
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Props/TuChe" unique_id=203538316]
+position = Vector2(0, 34)
 shape = SubResource("RectangleShape2D_prop_TuChe")
 
-[node name="BanAnGo" type="StaticBody2D" parent="Props"]
-position = Vector2(826.0, 446.7)
+[node name="BanAnGo" type="StaticBody2D" parent="Props" unique_id=553326488]
+position = Vector2(826, 446.7)
 
-[node name="Shadow" type="Sprite2D" parent="Props/BanAnGo"]
+[node name="Shadow" type="Sprite2D" parent="Props/BanAnGo" unique_id=1715236476]
 z_index = -1
-position = Vector2(0, 50.0)
-scale = Vector2(1.150, 0.750)
+position = Vector2(0, 50)
+scale = Vector2(1.15, 0.75)
 texture = ExtResource("10_tex")
 
-[node name="Sprite" type="Sprite2D" parent="Props/BanAnGo"]
+[node name="Sprite" type="Sprite2D" parent="Props/BanAnGo" unique_id=1817300837]
 modulate = Color(0.82, 0.78, 0.75, 1)
 position = Vector2(0, 9.3)
-scale = Vector2(0.4300, 0.4300)
+scale = Vector2(0.43, 0.43)
 texture = ExtResource("14_tex")
 
-[node name="ChaiRuouTrenBan" type="Sprite2D" parent="Props/BanAnGo"]
+[node name="ChaiRuouTrenBan" type="Sprite2D" parent="Props/BanAnGo" unique_id=512591613]
 modulate = Color(0.84, 0.84, 0.82, 1)
-position = Vector2(34.0, -12.7)
-scale = Vector2(0.2100, 0.2100)
+position = Vector2(34, -12.7)
+scale = Vector2(0.21, 0.21)
 texture = ExtResource("15_tex")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Props/BanAnGo"]
-position = Vector2(0, 36.0)
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Props/BanAnGo" unique_id=977988433]
+position = Vector2(0, 36)
 shape = SubResource("RectangleShape2D_prop_BanAnGo")
 
-[node name="GheDaiGo" type="StaticBody2D" parent="Props"]
-position = Vector2(826.0, 485.6)
+[node name="GheDaiGo" type="StaticBody2D" parent="Props" unique_id=823297666]
+position = Vector2(826, 485.6)
 
-[node name="Shadow" type="Sprite2D" parent="Props/GheDaiGo"]
+[node name="Shadow" type="Sprite2D" parent="Props/GheDaiGo" unique_id=1010998358]
 z_index = -1
-position = Vector2(0, 50.0)
-scale = Vector2(0.900, 0.450)
+position = Vector2(0, 50)
+scale = Vector2(0.9, 0.45)
 texture = ExtResource("10_tex")
 
-[node name="Sprite" type="Sprite2D" parent="Props/GheDaiGo"]
-modulate = Color(0.80, 0.76, 0.74, 1)
+[node name="Sprite" type="Sprite2D" parent="Props/GheDaiGo" unique_id=384739602]
+modulate = Color(0.8, 0.76, 0.74, 1)
 position = Vector2(0, 32.4)
-scale = Vector2(0.3600, 0.3600)
+scale = Vector2(0.36, 0.36)
 texture = ExtResource("16_tex")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Props/GheDaiGo"]
-position = Vector2(0, 45.0)
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Props/GheDaiGo" unique_id=1446478287]
+position = Vector2(0, 45)
 shape = SubResource("RectangleShape2D_prop_GheDaiGo")
 
-[node name="GheDauTrai" type="StaticBody2D" parent="Props"]
-position = Vector2(736.0, 432.4)
+[node name="GheDauTrai" type="StaticBody2D" parent="Props" unique_id=1661568677]
+position = Vector2(736, 432.4)
 
-[node name="Shadow" type="Sprite2D" parent="Props/GheDauTrai"]
+[node name="Shadow" type="Sprite2D" parent="Props/GheDauTrai" unique_id=1426626386]
 z_index = -1
-position = Vector2(0, 50.0)
-scale = Vector2(0.360, 0.300)
+position = Vector2(0, 50)
+scale = Vector2(0.36, 0.3)
 texture = ExtResource("10_tex")
 
-[node name="Sprite" type="Sprite2D" parent="Props/GheDauTrai"]
+[node name="Sprite" type="Sprite2D" parent="Props/GheDauTrai" unique_id=836091094]
 modulate = Color(0.78, 0.76, 0.76, 1)
 position = Vector2(0, 35.6)
-scale = Vector2(0.4000, 0.4000)
+scale = Vector2(0.4, 0.4)
 texture = ExtResource("17_tex")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Props/GheDauTrai"]
-position = Vector2(0, 45.0)
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Props/GheDauTrai" unique_id=1037008152]
+position = Vector2(0, 45)
 shape = SubResource("RectangleShape2D_prop_GheDauTrai")
 
-[node name="GheDauPhai" type="StaticBody2D" parent="Props"]
-position = Vector2(914.0, 437.9)
+[node name="GheDauPhai" type="StaticBody2D" parent="Props" unique_id=1895596798]
+position = Vector2(914, 437.9)
 
-[node name="Shadow" type="Sprite2D" parent="Props/GheDauPhai"]
+[node name="Shadow" type="Sprite2D" parent="Props/GheDauPhai" unique_id=2044598613]
 z_index = -1
-position = Vector2(0, 50.0)
-scale = Vector2(0.350, 0.280)
+position = Vector2(0, 50)
+scale = Vector2(0.35, 0.28)
 texture = ExtResource("10_tex")
 
-[node name="Sprite" type="Sprite2D" parent="Props/GheDauPhai"]
+[node name="Sprite" type="Sprite2D" parent="Props/GheDauPhai" unique_id=422862531]
 modulate = Color(0.76, 0.74, 0.74, 1)
 position = Vector2(0, 36.1)
-scale = Vector2(0.3900, 0.3900)
+scale = Vector2(0.39, 0.39)
 texture = ExtResource("17_tex")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Props/GheDauPhai"]
-position = Vector2(0, 45.0)
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Props/GheDauPhai" unique_id=1021878832]
+position = Vector2(0, 45)
 shape = SubResource("RectangleShape2D_prop_GheDauPhai")
 
-[node name="GiayGap" type="Node2D" parent="Props"]
-position = Vector2(170.0, 419.8)
+[node name="GiayGap" type="Node2D" parent="Props" unique_id=1718681857]
+position = Vector2(170, 419.8)
 
-[node name="Shadow" type="Sprite2D" parent="Props/GiayGap"]
+[node name="Shadow" type="Sprite2D" parent="Props/GiayGap" unique_id=222733497]
 z_index = -1
-position = Vector2(0, 50.0)
-scale = Vector2(0.420, 0.300)
+position = Vector2(0, 50)
+scale = Vector2(0.42, 0.3)
 texture = ExtResource("10_tex")
 
-[node name="Sprite" type="Sprite2D" parent="Props/GiayGap"]
-modulate = Color(0.75, 0.72, 0.70, 1)
+[node name="Sprite" type="Sprite2D" parent="Props/GiayGap" unique_id=90486959]
+modulate = Color(0.75, 0.72, 0.7, 1)
 position = Vector2(0, 28.2)
-scale = Vector2(0.2700, 0.2700)
+scale = Vector2(0.27, 0.27)
 texture = ExtResource("18_tex")
 
-[node name="TuiVaiLon" type="StaticBody2D" parent="Props"]
-position = Vector2(160.0, 473.4)
+[node name="TuiVaiLon" type="StaticBody2D" parent="Props" unique_id=555717133]
+position = Vector2(160, 473.4)
 
-[node name="Shadow" type="Sprite2D" parent="Props/TuiVaiLon"]
+[node name="Shadow" type="Sprite2D" parent="Props/TuiVaiLon" unique_id=1332394954]
 z_index = -1
-position = Vector2(0, 50.0)
-scale = Vector2(0.440, 0.300)
+position = Vector2(0, 50)
+scale = Vector2(0.44, 0.3)
 texture = ExtResource("10_tex")
 
-[node name="Sprite" type="Sprite2D" parent="Props/TuiVaiLon"]
+[node name="Sprite" type="Sprite2D" parent="Props/TuiVaiLon" unique_id=532017445]
 modulate = Color(0.76, 0.72, 0.68, 1)
 position = Vector2(0, 24.6)
-scale = Vector2(0.3000, 0.3000)
+scale = Vector2(0.3, 0.3)
 texture = ExtResource("19_tex")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Props/TuiVaiLon"]
-position = Vector2(0, 42.0)
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Props/TuiVaiLon" unique_id=1778913016]
+position = Vector2(0, 42)
 shape = SubResource("RectangleShape2D_prop_TuiVaiLon")
 
-[node name="GoiHang" type="StaticBody2D" parent="Props"]
-position = Vector2(214.0, 507.6)
+[node name="GoiHang" type="StaticBody2D" parent="Props" unique_id=602533393]
+position = Vector2(214, 507.6)
 
-[node name="Shadow" type="Sprite2D" parent="Props/GoiHang"]
+[node name="Shadow" type="Sprite2D" parent="Props/GoiHang" unique_id=1235733924]
 z_index = -1
-position = Vector2(0, 50.0)
-scale = Vector2(0.480, 0.280)
+position = Vector2(0, 50)
+scale = Vector2(0.48, 0.28)
 texture = ExtResource("10_tex")
 
-[node name="Sprite" type="Sprite2D" parent="Props/GoiHang"]
-modulate = Color(0.74, 0.70, 0.68, 1)
+[node name="Sprite" type="Sprite2D" parent="Props/GoiHang" unique_id=606513134]
+modulate = Color(0.74, 0.7, 0.68, 1)
 position = Vector2(0, 32.4)
-scale = Vector2(0.2800, 0.2800)
+scale = Vector2(0.28, 0.28)
 texture = ExtResource("20_tex")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Props/GoiHang"]
-position = Vector2(0, 44.0)
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Props/GoiHang" unique_id=1407351158]
+position = Vector2(0, 44)
 shape = SubResource("RectangleShape2D_prop_GoiHang")
 
-[node name="Cuoc" type="Node2D" parent="Props"]
-position = Vector2(156.0, 528.0)
+[node name="Cuoc" type="Node2D" parent="Props" unique_id=1673375184]
+position = Vector2(156, 528)
 
-[node name="Shadow" type="Sprite2D" parent="Props/Cuoc"]
+[node name="Shadow" type="Sprite2D" parent="Props/Cuoc" unique_id=548290074]
 z_index = -1
-position = Vector2(0, 50.0)
-scale = Vector2(0.320, 0.220)
+position = Vector2(0, 50)
+scale = Vector2(0.32, 0.22)
 texture = ExtResource("10_tex")
 
-[node name="Sprite" type="Sprite2D" parent="Props/Cuoc"]
-modulate = Color(0.76, 0.73, 0.70, 1)
-position = Vector2(0, 16.0)
-scale = Vector2(0.3500, 0.3500)
+[node name="Sprite" type="Sprite2D" parent="Props/Cuoc" unique_id=130027534]
+modulate = Color(0.76, 0.73, 0.7, 1)
+position = Vector2(0, 16)
+scale = Vector2(0.35, 0.35)
 texture = ExtResource("21_tex")
 
-[node name="HopGo" type="StaticBody2D" parent="Props"]
-position = Vector2(298.0, 527.9)
+[node name="HopGo" type="StaticBody2D" parent="Props" unique_id=378772962]
+position = Vector2(298, 527.9)
 
-[node name="Shadow" type="Sprite2D" parent="Props/HopGo"]
+[node name="Shadow" type="Sprite2D" parent="Props/HopGo" unique_id=1473691743]
 z_index = -1
-position = Vector2(0, 50.0)
-scale = Vector2(0.480, 0.340)
+position = Vector2(0, 50)
+scale = Vector2(0.48, 0.34)
 texture = ExtResource("10_tex")
 
-[node name="Sprite" type="Sprite2D" parent="Props/HopGo"]
+[node name="Sprite" type="Sprite2D" parent="Props/HopGo" unique_id=272552840]
 modulate = Color(0.76, 0.72, 0.68, 1)
 position = Vector2(0, 26.1)
-scale = Vector2(0.3100, 0.3100)
+scale = Vector2(0.31, 0.31)
 texture = ExtResource("22_tex")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Props/HopGo"]
-position = Vector2(0, 42.0)
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Props/HopGo" unique_id=2069175655]
+position = Vector2(0, 42)
 shape = SubResource("RectangleShape2D_prop_HopGo")
 
-[node name="GioLon" type="StaticBody2D" parent="Props"]
-position = Vector2(354.0, 532.3)
+[node name="GioLon" type="StaticBody2D" parent="Props" unique_id=1136091886]
+position = Vector2(354, 532.3)
 
-[node name="Shadow" type="Sprite2D" parent="Props/GioLon"]
+[node name="Shadow" type="Sprite2D" parent="Props/GioLon" unique_id=559621436]
 z_index = -1
-position = Vector2(0, 50.0)
-scale = Vector2(0.400, 0.280)
+position = Vector2(0, 50)
+scale = Vector2(0.4, 0.28)
 texture = ExtResource("10_tex")
 
-[node name="Sprite" type="Sprite2D" parent="Props/GioLon"]
-modulate = Color(0.78, 0.74, 0.70, 1)
+[node name="Sprite" type="Sprite2D" parent="Props/GioLon" unique_id=1745889990]
+modulate = Color(0.78, 0.74, 0.7, 1)
 position = Vector2(0, 27.7)
-scale = Vector2(0.2600, 0.2600)
+scale = Vector2(0.26, 0.26)
 texture = ExtResource("23_tex")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Props/GioLon"]
-position = Vector2(0, 44.0)
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Props/GioLon" unique_id=904679247]
+position = Vector2(0, 44)
 shape = SubResource("RectangleShape2D_prop_GioLon")
 
-[node name="ThungHungNuocDot" type="StaticBody2D" parent="Props"]
-position = Vector2(675.0, 482.1)
+[node name="ThungHungNuocDot" type="StaticBody2D" parent="Props" unique_id=1121277643]
+position = Vector2(675, 482.1)
 
-[node name="Shadow" type="Sprite2D" parent="Props/ThungHungNuocDot"]
+[node name="Shadow" type="Sprite2D" parent="Props/ThungHungNuocDot" unique_id=832805764]
 z_index = -1
-position = Vector2(0, 50.0)
-scale = Vector2(0.420, 0.300)
+position = Vector2(0, 50)
+scale = Vector2(0.42, 0.3)
 texture = ExtResource("10_tex")
 
-[node name="Sprite" type="Sprite2D" parent="Props/ThungHungNuocDot"]
-modulate = Color(0.78, 0.78, 0.80, 1)
+[node name="Sprite" type="Sprite2D" parent="Props/ThungHungNuocDot" unique_id=1506737589]
+modulate = Color(0.78, 0.78, 0.8, 1)
 position = Vector2(0, 23.9)
-scale = Vector2(0.3000, 0.3000)
+scale = Vector2(0.3, 0.3)
 texture = ExtResource("24_tex")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Props/ThungHungNuocDot"]
-position = Vector2(0, 44.0)
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Props/ThungHungNuocDot" unique_id=343231685]
+position = Vector2(0, 44)
 shape = SubResource("RectangleShape2D_prop_ThungHungNuocDot")
 
-[node name="HuDatGoc" type="StaticBody2D" parent="Props"]
-position = Vector2(936.0, 521.8)
+[node name="HuDatGoc" type="StaticBody2D" parent="Props" unique_id=695551456]
+position = Vector2(936, 521.8)
 
-[node name="Shadow" type="Sprite2D" parent="Props/HuDatGoc"]
+[node name="Shadow" type="Sprite2D" parent="Props/HuDatGoc" unique_id=130997318]
 z_index = -1
-position = Vector2(0, 50.0)
-scale = Vector2(0.420, 0.300)
+position = Vector2(0, 50)
+scale = Vector2(0.42, 0.3)
 texture = ExtResource("10_tex")
 
-[node name="Sprite" type="Sprite2D" parent="Props/HuDatGoc"]
+[node name="Sprite" type="Sprite2D" parent="Props/HuDatGoc" unique_id=738758527]
 modulate = Color(0.76, 0.72, 0.68, 1)
 position = Vector2(0, 26.2)
-scale = Vector2(0.3200, 0.3200)
+scale = Vector2(0.32, 0.32)
 texture = ExtResource("25_tex")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Props/HuDatGoc"]
-position = Vector2(0, 42.0)
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Props/HuDatGoc" unique_id=1107606969]
+position = Vector2(0, 42)
 shape = SubResource("RectangleShape2D_prop_HuDatGoc")
 
-[node name="ChaiRuou1" type="Node2D" parent="Props"]
-position = Vector2(844.0, 322.7)
+[node name="ChaiRuou1" type="Node2D" parent="Props" unique_id=431443541]
+position = Vector2(844, 322.7)
 
-[node name="Shadow" type="Sprite2D" parent="Props/ChaiRuou1"]
+[node name="Shadow" type="Sprite2D" parent="Props/ChaiRuou1" unique_id=611537370]
 z_index = -1
-position = Vector2(0, 50.0)
-scale = Vector2(0.180, 0.140)
+position = Vector2(0, 50)
+scale = Vector2(0.18, 0.14)
 texture = ExtResource("10_tex")
 
-[node name="Sprite" type="Sprite2D" parent="Props/ChaiRuou1"]
-modulate = Color(0.80, 0.80, 0.78, 1)
+[node name="Sprite" type="Sprite2D" parent="Props/ChaiRuou1" unique_id=1183865877]
+modulate = Color(0.8, 0.8, 0.78, 1)
 position = Vector2(0, 37.3)
-scale = Vector2(0.2200, 0.2200)
+scale = Vector2(0.22, 0.22)
 texture = ExtResource("15_tex")
 
-[node name="ChaiRuou2" type="Node2D" parent="Props"]
-position = Vector2(756.0, 458.7)
+[node name="ChaiRuou2" type="Node2D" parent="Props" unique_id=1672570422]
+position = Vector2(756, 458.7)
 
-[node name="Shadow" type="Sprite2D" parent="Props/ChaiRuou2"]
+[node name="Shadow" type="Sprite2D" parent="Props/ChaiRuou2" unique_id=899141130]
 z_index = -1
-position = Vector2(0, 50.0)
-scale = Vector2(0.180, 0.140)
+position = Vector2(0, 50)
+scale = Vector2(0.18, 0.14)
 texture = ExtResource("10_tex")
 
-[node name="Sprite" type="Sprite2D" parent="Props/ChaiRuou2"]
-modulate = Color(0.80, 0.80, 0.78, 1)
+[node name="Sprite" type="Sprite2D" parent="Props/ChaiRuou2" unique_id=1087223186]
+modulate = Color(0.8, 0.8, 0.78, 1)
 position = Vector2(0, 37.3)
-scale = Vector2(0.2200, 0.2200)
+scale = Vector2(0.22, 0.22)
 texture = ExtResource("15_tex")
 
-[node name="RoomAtmosphere" type="Node2D" parent="."]
+[node name="RoomAtmosphere" type="Node2D" parent="." unique_id=1959971373]
 script = ExtResource("7_atmo")
-room_type = "living_room"
 
-[node name="Camera2D" type="Camera2D" parent="."]
+[node name="Camera2D" type="Camera2D" parent="." unique_id=562422804]
 position = Vector2(576, 324)

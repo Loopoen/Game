@@ -12,7 +12,17 @@ func _ready() -> void:
 	girl.control_enabled = true
 	$ExitToRiver.body_entered.connect(_on_exit_entered)
 	_build_hud()
-	_show_thought("Chân trần rát buốt trên con đường bùn lạnh... nhưng không thể quay lại...", 4.5)
+	_show_dad_echo_then_thought()
+
+
+func _show_dad_echo_then_thought() -> void:
+	thought_label.add_theme_color_override("font_color", Color(1.0, 0.46, 0.40, 0.96))
+	_show_thought("Ba Thu (vọng từ trong nhà): \"Mày mà chạy ra khỏi nhà dám về tao đánh gãy chân!!\"", 3.4)
+	await get_tree().create_timer(3.7).timeout
+	if not is_inside_tree() or transitioning:
+		return
+	thought_label.add_theme_color_override("font_color", Color(0.92, 0.94, 0.98, 0.95))
+	_show_thought("Chân trần rát buốt trên con đường bùn lạnh... nhưng không thể quay lại...", 4.2)
 
 
 func _build_hud() -> void:

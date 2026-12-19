@@ -1,0 +1,38 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" uid="uid://deckfelf7ggv" path="res://scenes/characters/Thu.tscn" id="1_thu"]
+[ext_resource type="Script" uid="uid://dqc76f0depbs3" path="res://scripts/characters/Thu.gd" id="2_thu_gd"]
+[ext_resource type="PackedScene" path="res://scenes/characters/MeThu.tscn" id="3_methu"]
+[ext_resource type="Texture2D" path="res://assets/backgrounds/chapter_02/main_road_night.png" id="4_bg"]
+[ext_resource type="Script" path="res://scripts/effects/room_atmosphere.gd" id="5_atmo"]
+[ext_resource type="Script" path="res://scripts/managers/ch2_road.gd" id="6_mgr"]
+
+[node name="Ch2Road" type="Node2D"]
+y_sort_enabled = true
+script = ExtResource("6_mgr")
+
+[node name="Background" type="Sprite2D" parent="."]
+z_index = -1
+position = Vector2(576, 324)
+scale = Vector2(0.857143, 0.857143)
+texture = ExtResource("4_bg")
+
+[node name="Thu" parent="." instance=ExtResource("1_thu")]
+position = Vector2(96, 488)
+scale = Vector2(0.82, 0.82)
+script = ExtResource("2_thu_gd")
+
+[node name="MeThu" parent="." instance=ExtResource("3_methu")]
+position = Vector2(705, 278)
+
+[node name="Bounds" type="StaticBody2D" parent="."]
+
+[node name="TopDitch" type="CollisionPolygon2D" parent="Bounds"]
+polygon = PackedVector2Array(0, 0, 1152, 0, 1152, 130, 920, 210, 740, 255, 650, 265, 450, 325, 220, 405, 0, 470)
+
+[node name="BottomDitch" type="CollisionPolygon2D" parent="Bounds"]
+polygon = PackedVector2Array(0, 610, 240, 570, 520, 480, 780, 385, 960, 295, 1152, 200, 1152, 648, 0, 648)
+
+[node name="RoomAtmosphere" type="Node2D" parent="."]
+script = ExtResource("5_atmo")
+room_type = "road"

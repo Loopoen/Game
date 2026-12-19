@@ -1,6 +1,6 @@
 extends Node2D
 
-@export_enum("living_room", "kitchen", "trail", "river") var room_type: String = "living_room"
+@export_enum("living_room", "kitchen", "trail", "river", "road", "home_night", "spirit_crossroads") var room_type: String = "living_room"
 @export var peaceful_mode: bool = false
 
 var _canvas_mod: CanvasModulate
@@ -37,6 +37,15 @@ func _ready() -> void:
 			_peaceful_ambient = _dark_ambient
 		"river":
 			_dark_ambient = Color(0.34, 0.38, 0.50, 1.0)
+			_peaceful_ambient = _dark_ambient
+		"road":
+			_dark_ambient = Color(0.30, 0.34, 0.45, 1.0)
+			_peaceful_ambient = _dark_ambient
+		"home_night":
+			_dark_ambient = Color(0.26, 0.25, 0.34, 1.0)
+			_peaceful_ambient = _dark_ambient
+		"spirit_crossroads":
+			_dark_ambient = Color(0.24, 0.29, 0.44, 1.0)
 			_peaceful_ambient = _dark_ambient
 		_:
 			_dark_ambient = Color(0.36, 0.34, 0.42, 1.0)
@@ -97,6 +106,32 @@ func _ready() -> void:
 					"y": 220.0 + randf() * 380.0,
 					"t": randf(),
 					"speed": 0.55 + randf() * 0.55,
+				})
+		"road":
+			_add_light(light_tex, Vector2(860, 240), Color(1.0, 0.78, 0.42), 1.35, 3.4, true, 0.10, 4.5)
+			_add_light(light_tex, Vector2(360, 340), Color(0.50, 0.66, 0.92), 0.85, 3.2, false, 0.0, 0.0, true)
+			_lightning_timer = 12.0
+			_init_full_rain(90)
+			_init_fog(12)
+		"home_night":
+			_add_light(light_tex, Vector2(330, 260), Color(1.0, 0.62, 0.25), 1.25, 2.5, true, 0.10, 6.0)
+			_add_light(light_tex, Vector2(758, 225), Color(0.42, 0.58, 0.88), 0.55, 2.0, false, 0.0, 0.0, true)
+			_lightning_timer = 15.0
+			_init_side_rain()
+			_init_dust()
+		"spirit_crossroads":
+			_add_light(light_tex, Vector2(576, 330), Color(0.52, 0.72, 0.98), 0.92, 4.0, true, 0.08, 1.4, true)
+			_add_light(light_tex, Vector2(576, 120), Color(0.44, 0.64, 0.95), 0.80, 3.2, false, 0.0, 0.0, true)
+			_lightning_timer = 9999.0
+			_init_fog(22)
+			for i in range(28):
+				_dust.append({
+					"x": 60.0 + randf() * 1032.0,
+					"y": 60.0 + randf() * 540.0,
+					"r": 1.3 + randf() * 1.8,
+					"vx": -6.0 + randf() * 12.0,
+					"vy": -10.0 - randf() * 12.0,
+					"phase": randf() * TAU,
 				})
 
 	_fx_layer = _AtmosphereCanvas.new(self)
@@ -366,8 +401,8 @@ class _AtmosphereCanvas extends Node2D:
 			draw_arc(Vector2.ZERO, rx, 0.0, TAU, 18, Color(0.70, 0.82, 0.96, (1.0 - t) * 0.38), 1.2)
 		draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
 
-		if not owner_fx.peaceful_mode:
-			var rain_alpha := 0.36 if owner_fx.room_type in ["trail", "river"] else 0.30
+		if not owner_fx.peaceful_mode and owner_fx.room_type != "spirit_crossroads":
+			var rain_alpha := 0.36 if owner_fx.room_type in ["trail", "river", "road"] else 0.30
 			for d in owner_fx._rain_drops:
 				var p1 := Vector2(d["x"], d["y"])
 				var p2 := p1 + Vector2(-d["len"] * 0.22, d["len"])
@@ -390,8 +425,8 @@ class _AtmosphereCanvas extends Node2D:
 			var scol := Color(0.85, 0.82, 0.78, alpha) if owner_fx.peaceful_mode else Color(0.18, 0.17, 0.20, alpha)
 			draw_circle(Vector2(s["x"], s["y"]), s["r"] * (0.7 + prog * 1.1), scol)
 
-		# Floating dust motes (warm golden in peaceful mode, muted in gloomy mode)
+		# Floating dust motes / ghostly spirit wisps
 		for m in owner_fx._dust:
 			var alpha := 0.16 + 0.14 * sin(owner_fx._time * 1.5 + m["phase"])
-			var dcol := Color(1.0, 0.92, 0.70, alpha) if owner_fx.peaceful_mode else Color(0.95, 0.85, 0.65, alpha)
+			var dcol := Color(0.68, 0.88, 1.0, alpha * 1.45) if owner_fx.room_type == "spirit_crossroads" else (Color(1.0, 0.92, 0.70, alpha) if owner_fx.peaceful_mode else Color(0.95, 0.85, 0.65, alpha))
 			draw_circle(Vector2(m["x"], m["y"]), m["r"], dcol)

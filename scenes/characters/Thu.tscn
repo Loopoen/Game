@@ -20,8 +20,6 @@
 [ext_resource type="Texture2D" path="res://assets/characters/Thu/walk/walk_02.png" id="18_wlk02"]
 [ext_resource type="Texture2D" path="res://assets/characters/Thu/walk/walk_03.png" id="19_wlk03"]
 [ext_resource type="Texture2D" path="res://assets/characters/Thu/walk/walk_04.png" id="20_wlk04"]
-[ext_resource type="Texture2D" path="res://assets/characters/Thu/walk/walk_05.png" id="21_wlk05"]
-[ext_resource type="Texture2D" path="res://assets/characters/Thu/walk/walk_06.png" id="22_wlk06"]
 [ext_resource type="Texture2D" path="res://assets/backgrounds/chapter_01/shadow_oval.png" id="23_shdw"]
 [ext_resource type="Texture2D" path="res://assets/characters/Thu/run_down/run_down_01.png" id="24_rd01"]
 [ext_resource type="Texture2D" path="res://assets/characters/Thu/run_down/run_down_02.png" id="25_rd02"]
@@ -35,6 +33,14 @@
 [ext_resource type="Texture2D" path="res://assets/characters/Thu/run_up/run_up_04.png" id="33_ru04"]
 [ext_resource type="Texture2D" path="res://assets/characters/Thu/run_up/run_up_05.png" id="34_ru05"]
 [ext_resource type="Texture2D" path="res://assets/characters/Thu/run_up/run_up_06.png" id="35_ru06"]
+[ext_resource type="Texture2D" path="res://assets/characters/Thu/inspect/inspect_01.png" id="36_in01"]
+[ext_resource type="Texture2D" path="res://assets/characters/Thu/inspect/inspect_02.png" id="37_in02"]
+[ext_resource type="Texture2D" path="res://assets/characters/Thu/sleep/sleep_01.png" id="38_sl01"]
+[ext_resource type="Texture2D" path="res://assets/characters/Thu/sleep/sleep_02.png" id="39_sl02"]
+[ext_resource type="Texture2D" path="res://assets/characters/Thu/scared/scared_01.png" id="40_sc01"]
+[ext_resource type="Texture2D" path="res://assets/characters/Thu/scared/scared_02.png" id="41_sc02"]
+[ext_resource type="Texture2D" path="res://assets/characters/Thu/happy/happy_01.png" id="42_hp01"]
+[ext_resource type="Texture2D" path="res://assets/characters/Thu/happy/happy_02.png" id="43_hp02"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_iqxgm"]
 size = Vector2(30, 22)
@@ -177,16 +183,10 @@ animations = [{
 }, {
 "duration": 1.0,
 "texture": ExtResource("20_wlk04")
-}, {
-"duration": 1.0,
-"texture": ExtResource("21_wlk05")
-}, {
-"duration": 1.0,
-"texture": ExtResource("22_wlk06")
 }],
 "loop": true,
 "name": &"walk",
-"speed": 7.0
+"speed": 6.5
 }, {
 "frames": [{
 "duration": 1.0,
@@ -233,6 +233,50 @@ animations = [{
 "loop": true,
 "name": &"walk_up",
 "speed": 6.5
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("36_in01")
+}, {
+"duration": 1.0,
+"texture": ExtResource("37_in02")
+}],
+"loop": true,
+"name": &"inspect_body",
+"speed": 2.4
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("38_sl01")
+}, {
+"duration": 1.0,
+"texture": ExtResource("39_sl02")
+}],
+"loop": true,
+"name": &"sleep",
+"speed": 1.4
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("40_sc01")
+}, {
+"duration": 1.0,
+"texture": ExtResource("41_sc02")
+}],
+"loop": true,
+"name": &"scared",
+"speed": 6.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("42_hp01")
+}, {
+"duration": 1.0,
+"texture": ExtResource("43_hp02")
+}],
+"loop": true,
+"name": &"happy",
+"speed": 4.2
 }]
 
 [node name="Thu" type="CharacterBody2D" unique_id=212213366]

@@ -1,0 +1,94 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" uid="uid://deckfelf7ggv" path="res://scenes/characters/Thu.tscn" id="1_thu"]
+[ext_resource type="Script" uid="uid://dqc76f0depbs3" path="res://scripts/characters/Thu.gd" id="2_thu_gd"]
+[ext_resource type="PackedScene" path="res://scenes/characters/Phong.tscn" id="3_phong"]
+[ext_resource type="Texture2D" path="res://assets/backgrounds/chapter_02/spirit_crossroads.png" id="4_bg"]
+[ext_resource type="Script" path="res://scripts/effects/room_atmosphere.gd" id="5_atmo"]
+[ext_resource type="Script" path="res://scripts/managers/ch2_crossroads.gd" id="6_mgr"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_stone"]
+size = Vector2(96, 72)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_side"]
+size = Vector2(72, 130)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_top"]
+size = Vector2(140, 68)
+
+[node name="Ch2Crossroads" type="Node2D"]
+y_sort_enabled = true
+script = ExtResource("6_mgr")
+
+[node name="Background" type="Sprite2D" parent="."]
+z_index = -1
+position = Vector2(576, 324)
+scale = Vector2(0.857143, 0.857143)
+texture = ExtResource("4_bg")
+
+[node name="Thu" parent="." instance=ExtResource("1_thu")]
+position = Vector2(576, 515)
+scale = Vector2(0.82, 0.82)
+script = ExtResource("2_thu_gd")
+
+[node name="Phong" parent="." instance=ExtResource("3_phong")]
+visible = false
+position = Vector2(576, 175)
+
+[node name="CenterStone" type="StaticBody2D" parent="."]
+position = Vector2(576, 382)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CenterStone"]
+shape = SubResource("RectangleShape2D_stone")
+
+[node name="Bounds" type="StaticBody2D" parent="."]
+
+[node name="TopLeftTrees" type="CollisionPolygon2D" parent="Bounds"]
+polygon = PackedVector2Array(0, 0, 515, 0, 515, 210, 445, 310, 230, 315, 0, 295)
+
+[node name="TopRightTrees" type="CollisionPolygon2D" parent="Bounds"]
+polygon = PackedVector2Array(637, 0, 1152, 0, 1152, 295, 922, 315, 707, 310, 637, 210)
+
+[node name="BottomLeftTrees" type="CollisionPolygon2D" parent="Bounds"]
+polygon = PackedVector2Array(0, 435, 225, 455, 430, 525, 455, 648, 0, 648)
+
+[node name="BottomRightTrees" type="CollisionPolygon2D" parent="Bounds"]
+polygon = PackedVector2Array(1152, 435, 927, 455, 722, 525, 697, 648, 1152, 648)
+
+[node name="BottomEdge" type="CollisionPolygon2D" parent="Bounds"]
+polygon = PackedVector2Array(420, 622, 732, 622, 732, 660, 420, 660)
+
+[node name="PathLeft" type="Area2D" parent="."]
+position = Vector2(120, 365)
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PathLeft"]
+shape = SubResource("RectangleShape2D_side")
+
+[node name="PathCenter" type="Area2D" parent="."]
+position = Vector2(576, 195)
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PathCenter"]
+shape = SubResource("RectangleShape2D_top")
+
+[node name="PathRight" type="Area2D" parent="."]
+position = Vector2(1032, 365)
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PathRight"]
+shape = SubResource("RectangleShape2D_side")
+
+[node name="RoomAtmosphere" type="Node2D" parent="."]
+script = ExtResource("5_atmo")
+room_type = "spirit_crossroads"
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(576, 324)
+limit_left = 0
+limit_top = 0
+limit_right = 1152
+limit_bottom = 648

@@ -23,6 +23,7 @@
 [ext_resource type="Texture2D" path="res://assets/backgrounds/chapter_01/items/15_gio_co_nap.png" id="23_ktex"]
 [ext_resource type="Texture2D" path="res://assets/backgrounds/chapter_01/items/11_hu_dat_lon.png" id="24_ktex"]
 [ext_resource type="Texture2D" path="res://assets/backgrounds/chapter_01/items/02_chai_thuy_tinh.png" id="25_ktex"]
+[ext_resource type="Texture2D" path="res://assets/backgrounds/chapter_01/items/13_lo_thuy_tinh_nho.png" id="26_ktex"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_door"]
 size = Vector2(100, 44)
@@ -40,7 +41,7 @@ size = Vector2(931.46185, 64.932594)
 size = Vector2(815.62024, 78.84664)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_prop_TuChenGo"]
-size = Vector2(72, 42)
+size = Vector2(84, 54)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_prop_KeNoiChen"]
 size = Vector2(74, 40)
@@ -87,7 +88,7 @@ script = ExtResource("4_thu")
 position = Vector2(620, 540)
 
 [node name="MeThu" parent="." instance=ExtResource("7_methu")]
-position = Vector2(408, 298)
+position = Vector2(452, 324)
 
 [node name="DoorHouse" type="Area2D" parent="." unique_id=1214444310]
 position = Vector2(531, 610)
@@ -158,8 +159,22 @@ position = Vector2(0, -18.0)
 scale = Vector2(0.4000, 0.4000)
 texture = ExtResource("11_ktex")
 
+[node name="SpiceJar" type="Node2D" parent="Props/TuChenGo"]
+position = Vector2(29.0, -11.0)
+
+[node name="Shadow" type="Sprite2D" parent="Props/TuChenGo/SpiceJar"]
+modulate = Color(0.12, 0.07, 0.03, 0.55)
+position = Vector2(0, 7.5)
+scale = Vector2(0.13, 0.1)
+texture = ExtResource("10_ktex")
+
+[node name="Sprite" type="Sprite2D" parent="Props/TuChenGo/SpiceJar"]
+modulate = Color(0.95, 0.90, 0.84, 1)
+scale = Vector2(0.145, 0.145)
+texture = ExtResource("26_ktex")
+
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Props/TuChenGo"]
-position = Vector2(0, 32.0)
+position = Vector2(0, 26.0)
 shape = SubResource("RectangleShape2D_prop_TuChenGo")
 
 [node name="KeNoiChen" type="StaticBody2D" parent="Props"]

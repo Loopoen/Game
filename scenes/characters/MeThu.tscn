@@ -18,6 +18,15 @@
 [ext_resource type="Texture2D" path="res://assets/characters/MeThu/crouch_cry/crouch_cry_02.png" id="16_cr02"]
 [ext_resource type="Texture2D" path="res://assets/characters/MeThu/crouch_cry/crouch_cry_03.png" id="17_cr03"]
 [ext_resource type="Texture2D" path="res://assets/characters/MeThu/crouch_cry/crouch_cry_04.png" id="18_cr04"]
+[ext_resource type="Texture2D" path="res://assets/characters/MeThu/talk/talk_01.png" id="19_tk01"]
+[ext_resource type="Texture2D" path="res://assets/characters/MeThu/talk/talk_02.png" id="20_tk02"]
+[ext_resource type="Texture2D" path="res://assets/characters/MeThu/talk/talk_03.png" id="21_tk03"]
+[ext_resource type="Texture2D" path="res://assets/characters/MeThu/talk/talk_04.png" id="22_tk04"]
+[ext_resource type="Texture2D" path="res://assets/characters/MeThu/idle/idle_01.png" id="23_id01"]
+[ext_resource type="Texture2D" path="res://assets/characters/MeThu/walk/walk_01.png" id="24_wk01"]
+[ext_resource type="Texture2D" path="res://assets/characters/MeThu/walk/walk_02.png" id="25_wk02"]
+[ext_resource type="Texture2D" path="res://assets/characters/MeThu/walk/walk_03.png" id="26_wk03"]
+[ext_resource type="Texture2D" path="res://assets/characters/MeThu/walk/walk_04.png" id="27_wk04"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_methu"]
 animations = [{
@@ -88,6 +97,65 @@ animations = [{
 "loop": true,
 "name": &"shock_cry",
 "speed": 5.5
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("19_tk01")
+}, {
+"duration": 1.0,
+"texture": ExtResource("20_tk02")
+}, {
+"duration": 1.0,
+"texture": ExtResource("21_tk03")
+}, {
+"duration": 1.0,
+"texture": ExtResource("22_tk04")
+}],
+"loop": true,
+"name": &"talk",
+"speed": 5.5
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("23_id01")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("24_wk01")
+}, {
+"duration": 1.0,
+"texture": ExtResource("25_wk02")
+}, {
+"duration": 1.0,
+"texture": ExtResource("26_wk03")
+}, {
+"duration": 1.0,
+"texture": ExtResource("27_wk04")
+}],
+"loop": true,
+"name": &"walk",
+"speed": 6.5
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("24_wk01")
+}, {
+"duration": 1.0,
+"texture": ExtResource("25_wk02")
+}, {
+"duration": 1.0,
+"texture": ExtResource("26_wk03")
+}, {
+"duration": 1.0,
+"texture": ExtResource("27_wk04")
+}],
+"loop": true,
+"name": &"run",
+"speed": 9.8
 }]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_foot"]

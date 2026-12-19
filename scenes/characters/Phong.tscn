@@ -1,0 +1,100 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/characters/Phong.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://assets/backgrounds/chapter_01/shadow_oval.png" id="2_shdw"]
+[ext_resource type="Texture2D" path="res://assets/characters/Phong/idle/idle_01.png" id="3_id01"]
+[ext_resource type="Texture2D" path="res://assets/characters/Phong/walk/walk_01.png" id="4_wk01"]
+[ext_resource type="Texture2D" path="res://assets/characters/Phong/walk/walk_02.png" id="5_wk02"]
+[ext_resource type="Texture2D" path="res://assets/characters/Phong/walk/walk_03.png" id="6_wk03"]
+[ext_resource type="Texture2D" path="res://assets/characters/Phong/walk/walk_04.png" id="7_wk04"]
+[ext_resource type="Texture2D" path="res://assets/characters/Phong/talk/talk_01.png" id="8_tk01"]
+[ext_resource type="Texture2D" path="res://assets/characters/Phong/talk/talk_02.png" id="9_tk02"]
+[ext_resource type="Texture2D" path="res://assets/characters/Phong/talk/talk_03.png" id="10_tk03"]
+[ext_resource type="Texture2D" path="res://assets/characters/Phong/talk/talk_04.png" id="11_tk04"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_phong"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_id01")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4_wk01")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_wk02")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_wk03")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_wk04")
+}],
+"loop": true,
+"name": &"run",
+"speed": 9.5
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("8_tk01")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_tk02")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_tk03")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_tk04")
+}],
+"loop": true,
+"name": &"talk",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4_wk01")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_wk02")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_wk03")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_wk04")
+}],
+"loop": true,
+"name": &"walk",
+"speed": 6.5
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_foot"]
+size = Vector2(30, 20)
+
+[node name="Phong" type="CharacterBody2D"]
+script = ExtResource("1_script")
+
+[node name="Shadow" type="Sprite2D" parent="."]
+z_index = -1
+modulate = Color(0.85, 0.90, 1.0, 0.62)
+position = Vector2(0, 62)
+scale = Vector2(0.40, 0.22)
+texture = ExtResource("2_shdw")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+scale = Vector2(0.56, 0.56)
+sprite_frames = SubResource("SpriteFrames_phong")
+animation = &"idle"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, 52)
+shape = SubResource("RectangleShape2D_foot")
+
+[node name="LanternLight" type="PointLight2D" parent="."]
+position = Vector2(-18, 20)

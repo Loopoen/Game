@@ -3,13 +3,13 @@ extends Node2D
 const DialogBox := preload("res://scripts/ui/dialog_box.gd")
 
 const INTRO_COOK_DIALOG := [
-	{"name": "Mẹ Thu", "text": "Thu ơi, nồi canh sắp sôi rồi. Con lại tủ chén bên trái lấy hộ mẹ hũ gia vị với!"},
-	{"name": "Thu", "text": "Dạ mẹ, để con chạy đi lấy ngay ạ!"},
+	{"name": "Mẹ Thu", "text": "Thu ơi, nồi canh sắp sôi rồi. Con chạy qua tủ chén lấy giùm mẹ hũ đường nhanh đi, lát ba mày về chưa có cơm ổng lại kiếm chuyện…"},
+	{"name": "Thu", "text": "Dạ mẹ, để con chạy lấy liền ạ!"},
 ]
 
 const GIVEN_SPICE_DIALOG := [
-	{"name": "Mẹ Thu", "text": "Con gái mẹ ngoan quá. Giờ con lên gian nhà trước quét sơ nền nhà cho sạch, lát hai mẹ con ăn cơm nhé."},
-	{"name": "Thu", "text": "Dạ mẹ, con lên quét nhà ngay đây!"},
+	{"name": "Mẹ Thu", "text": "Ừ, ngoan lắm. Con lên nhà trước quét sơ cái nền giùm mẹ đi, lỡ ba mày say về thấy nhà dơ ổng lại nổi khùng lên…"},
+	{"name": "Thu", "text": "Dạ… con lên quét liền, mẹ đừng lo nha mẹ."},
 ]
 
 @onready var girl: CharacterBody2D = $Thu
@@ -17,6 +17,7 @@ const GIVEN_SPICE_DIALOG := [
 @onready var mother = $MeThu
 @onready var door_escape: Area2D = $DoorEscape
 @onready var atmosphere = $RoomAtmosphere
+@onready var spice_jar: Node2D = $Props/TuChenGo/SpiceJar
 
 var dialog: CanvasLayer
 var near_escape_door := false
@@ -29,8 +30,8 @@ var guide_layer: Node2D
 # Peaceful cooking task state
 var is_chase_phase := false
 var spice_step := 0 # 0: fetch spice, 1: bring to Mom, 2: done -> go up to living room
-var spice_sprite: Sprite2D
-var spice_pos := Vector2(252, 316)
+var spice_interact_pos := Vector2(216, 312)
+var spice_stand_pos := Vector2(216, 352)
 var _pulse_time := 0.0
 
 
@@ -42,6 +43,7 @@ func _ready() -> void:
 
 	dialog = DialogBox.new()
 	add_child(dialog)
+	dialog.line_changed.connect(_on_dialog_line_changed)
 	dialog.dialog_finished.connect(_on_dialog_finished)
 
 	_build_ui_prompts()
@@ -60,24 +62,20 @@ func _setup_peaceful_cooking_phase() -> void:
 	if SceneTransition.story_phase == "house_sweep":
 		# Player returned to kitchen after already finishing spice task
 		spice_step = 2
+		if spice_jar:
+			spice_jar.visible = false
 		girl.position = Vector2(531, 520)
 		girl.control_enabled = true
 		hint_label.text = "Nhiệm vụ: Lên gian nhà trước (cửa phía dưới) để quét nhà giúp mẹ"
 	else:
 		spice_step = 0
-		girl.position = Vector2(458, 392)
+		if spice_jar:
+			spice_jar.visible = true
+		girl.position = Vector2(526, 408)
 		girl.control_enabled = false
 		girl.animated_sprite.flip_h = true
 		girl.animated_sprite.play("idle")
-		hint_label.text = "Nhiệm vụ: Phụ mẹ nấu ăn — Lấy hũ gia vị ở tủ chén bên trái"
-
-		# Spawn visible spice jar by the cupboard
-		spice_sprite = Sprite2D.new()
-		spice_sprite.texture = load("res://assets/backgrounds/chapter_01/items/12_hu_nap_nho.png")
-		spice_sprite.position = spice_pos
-		spice_sprite.scale = Vector2(0.28, 0.28)
-		spice_sprite.z_index = 2
-		add_child(spice_sprite)
+		hint_label.text = "Nhiệm vụ: Phụ mẹ nấu ăn — Lấy hũ đường trên tủ chén bên trái"
 
 		await get_tree().create_timer(0.35).timeout
 		if is_inside_tree():
@@ -90,6 +88,8 @@ func _setup_peaceful_cooking_phase() -> void:
 
 func _setup_chase_phase() -> void:
 	atmosphere.set_peaceful(false, 0.0)
+	if spice_jar:
+		spice_jar.visible = false
 	girl.position = Vector2(531, 520)
 	girl.control_enabled = true
 	man.target_hit.connect(_on_man_target_hit)
@@ -144,8 +144,42 @@ func _build_ui_prompts() -> void:
 	hud.add_child(hint_label)
 
 
+func _on_dialog_line_changed(speaker: String) -> void:
+	if is_chase_phase:
+		return
+	if speaker == "Mẹ Thu":
+		mother.start_talking(girl.global_position.x)
+		girl.animated_sprite.play("idle")
+	elif speaker == "Thu":
+		mother.listen_warmly(girl.global_position.x)
+		girl.animated_sprite.play("happy")
+
+
 func _on_dialog_finished() -> void:
+	mother.stop_talking()
+	girl.animated_sprite.play("idle")
 	girl.control_enabled = true
+
+
+func _get_spice_world_pos() -> Vector2:
+	if spice_jar:
+		return spice_jar.global_position
+	return Vector2(233, 273)
+
+
+func _pickup_spice_jar() -> void:
+	spice_step = 1
+	interact_label.visible = false
+	hint_label.text = "Nhiệm vụ: Đem hũ đường lại cho mẹ bên bếp củi (Nhấn E / Space)"
+	mother.say("Đem nhanh lại đây cho mẹ đi con!", 2.4, girl.global_position.x)
+	if spice_jar:
+		var tw := create_tween()
+		tw.tween_property(spice_jar, "position:y", spice_jar.position.y - 12.0, 0.18)
+		tw.parallel().tween_property(spice_jar, "modulate:a", 0.0, 0.18)
+		tw.finished.connect(func() -> void:
+			if is_instance_valid(spice_jar):
+				spice_jar.visible = false
+		)
 
 
 func _process(delta: float) -> void:
@@ -159,12 +193,12 @@ func _process(delta: float) -> void:
 		interact_label.visible = false
 		return
 
-	if spice_step == 0 and girl.global_position.distance_to(spice_pos + Vector2(0, 20)) <= 92.0:
-		interact_label.text = "[E / Space] Lấy hũ gia vị"
-		interact_label.position = spice_pos + Vector2(-120, -48)
+	if spice_step == 0 and girl.global_position.distance_to(spice_interact_pos) <= 82.0:
+		interact_label.text = "[E / Space] Lấy hũ đường"
+		interact_label.position = _get_spice_world_pos() + Vector2(-120, -52)
 		interact_label.visible = true
 	elif spice_step == 1 and girl.global_position.distance_to(mother.global_position + Vector2(0, 25)) <= 105.0:
-		interact_label.text = "[E / Space] Đưa gia vị cho mẹ"
+		interact_label.text = "[E / Space] Đưa hũ đường cho mẹ"
 		interact_label.position = mother.global_position + Vector2(-120, -78)
 		interact_label.visible = true
 	else:
@@ -194,14 +228,9 @@ func _unhandled_input(event: InputEvent) -> void:
 		return
 
 	if not is_chase_phase:
-		if spice_step == 0 and girl.global_position.distance_to(spice_pos + Vector2(0, 20)) <= 92.0:
+		if spice_step == 0 and girl.global_position.distance_to(spice_interact_pos) <= 82.0:
 			get_viewport().set_input_as_handled()
-			spice_step = 1
-			if spice_sprite:
-				spice_sprite.visible = false
-			interact_label.visible = false
-			hint_label.text = "Nhiệm vụ: Đem hũ gia vị lại cho mẹ bên bếp củi (Nhấn E / Space)"
-			mother.say("Đem lại đây giúp mẹ nhé con!", 2.4)
+			_pickup_spice_jar()
 		elif spice_step == 1 and girl.global_position.distance_to(mother.global_position + Vector2(0, 25)) <= 105.0:
 			get_viewport().set_input_as_handled()
 			spice_step = 2
@@ -247,7 +276,7 @@ func _on_door_house_entered(body: Node) -> void:
 	if body != girl or escaping:
 		return
 	if not is_chase_phase and spice_step < 2:
-		mother.say("Con lấy giúp mẹ hũ gia vị trước đã nhé!", 2.5)
+		mother.say("Lấy giùm mẹ hũ đường trước đã con ơi!", 2.5, girl.global_position.x)
 		return
 	girl.control_enabled = false
 	SceneTransition.returning_from_kitchen = is_chase_phase
@@ -305,6 +334,48 @@ func _open_kitchen_door_and_escape() -> void:
 	if not is_inside_tree():
 		return
 
+	# Ba Thu rages & shouts loudly after Thu flees out the back door!
+	if man.visible:
+		man.animated_sprite.flip_h = false
+		if man.has_method("start_shouting"):
+			man.start_shouting()
+		else:
+			man.animated_sprite.play("shout")
+
+	var shout_layer := CanvasLayer.new()
+	shout_layer.layer = 14
+	add_child(shout_layer)
+
+	var shout_label := Label.new()
+	shout_label.text = "Ba Thu: \"MÀY MÀ CHẠY RA KHỎI NHÀ DÁM VỀ TAO ĐÁNH GÃY CHÂN!!\""
+	shout_label.anchor_left = 0.0
+	shout_label.anchor_right = 1.0
+	shout_label.anchor_top = 0.5
+	shout_label.anchor_bottom = 0.5
+	shout_label.offset_left = 60
+	shout_label.offset_right = -60
+	shout_label.offset_top = -150
+	shout_label.offset_bottom = -80
+	shout_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	shout_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	shout_label.add_theme_font_size_override("font_size", 24)
+	shout_label.add_theme_color_override("font_color", Color(1.0, 0.34, 0.28))
+	shout_label.add_theme_color_override("font_outline_color", Color(0.05, 0.01, 0.01, 0.98))
+	shout_label.add_theme_constant_override("outline_size", 6)
+	shout_layer.add_child(shout_label)
+
+	var orig_pos := position
+	for _i in range(10):
+		if not is_inside_tree():
+			return
+		position = orig_pos + Vector2(randf_range(-5.5, 5.5), randf_range(-4.0, 4.0))
+		await get_tree().create_timer(0.045).timeout
+	position = orig_pos
+
+	await get_tree().create_timer(1.45).timeout
+	if not is_inside_tree():
+		return
+
 	SceneTransition.change_scene("res://scenes/chapters/chapter_01/trail.tscn", 0.65)
 
 
@@ -318,7 +389,18 @@ class _GuideMarkerCanvas extends Node2D:
 		var pulse := 0.5 + 0.5 * sin(owner_k._pulse_time * 4.0)
 		var pos := Vector2.ZERO
 		if owner_k.spice_step == 0:
-			pos = owner_k.spice_pos + Vector2(0, 12)
+			# Standing guide ring right in front of the cupboard
+			pos = owner_k.spice_stand_pos
+			var jar_pos: Vector2 = owner_k._get_spice_world_pos()
+			# Soft warm highlight around the spice jar on the cupboard counter
+			draw_arc(jar_pos, 11.0 + pulse * 3.0, 0.0, TAU, 24, Color(1.0, 0.92, 0.50, 0.55 + pulse * 0.35), 1.8)
+			# Small bobbing pointer chevron above the spice jar
+			var tip := jar_pos + Vector2(0.0, -17.0 - pulse * 4.0)
+			draw_colored_polygon(PackedVector2Array([
+				tip,
+				tip + Vector2(-5.0, -6.0),
+				tip + Vector2(5.0, -6.0),
+			]), Color(1.0, 0.92, 0.52, 0.78 + pulse * 0.22))
 		elif owner_k.spice_step == 1:
 			pos = owner_k.mother.global_position + Vector2(0, 56)
 		elif owner_k.spice_step == 2:

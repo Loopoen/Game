@@ -8,13 +8,16 @@ var thu_nearby := false
 
 @onready var animated_sprite: AnimatedSprite2D = $AnimatedSprite2D
 @onready var shield_zone: Area2D = $ShieldZone
+@onready var body_collision: CollisionShape2D = $CollisionShape2D
 
 var _speech_label: Label
 var _speech_timer := 0.0
+var _talking_from_dialog := false
 
 
 func _ready() -> void:
 	animated_sprite.play("cook")
+	_sync_collision_with_visibility()
 	shield_zone.body_entered.connect(_on_shield_zone_entered)
 	shield_zone.body_exited.connect(_on_shield_zone_exited)
 
@@ -32,17 +35,62 @@ func _ready() -> void:
 	add_child(_speech_label)
 
 
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_VISIBILITY_CHANGED:
+		_sync_collision_with_visibility()
+
+
+func _sync_collision_with_visibility() -> void:
+	collision_layer = 1 if visible else 0
+	if body_collision:
+		body_collision.set_deferred("disabled", not visible)
+
+
 func _process(delta: float) -> void:
 	if _speech_timer > 0.0:
 		_speech_timer -= delta
 		if _speech_timer <= 0.0:
 			_speech_label.visible = false
+			if state == "cooking" and not _talking_from_dialog:
+				animated_sprite.flip_h = false
+				animated_sprite.play("cook")
 
 
-func say(text: String, duration := 3.0) -> void:
+func start_talking(face_x: float = -1.0) -> void:
+	if state != "cooking":
+		return
+	_talking_from_dialog = true
+	if face_x >= 0.0:
+		animated_sprite.flip_h = face_x < global_position.x
+	animated_sprite.play("talk")
+
+
+func listen_warmly(face_x: float = -1.0) -> void:
+	if state != "cooking":
+		return
+	_talking_from_dialog = true
+	if face_x >= 0.0:
+		animated_sprite.flip_h = face_x < global_position.x
+	animated_sprite.play("talk")
+	animated_sprite.pause()
+	animated_sprite.frame = 0
+
+
+func stop_talking() -> void:
+	_talking_from_dialog = false
+	if state == "cooking" and _speech_timer <= 0.0:
+		animated_sprite.flip_h = false
+		animated_sprite.play("cook")
+
+
+func say(text: String, duration := 3.0, face_x: float = -1.0) -> void:
 	_speech_label.text = text
 	_speech_label.visible = true
 	_speech_timer = duration
+	if state == "cooking":
+		if face_x >= 0.0:
+			animated_sprite.flip_h = face_x < global_position.x
+		animated_sprite.play("talk")
 
 
 func react_shocked(face_x: float) -> void:
@@ -51,7 +99,7 @@ func react_shocked(face_x: float) -> void:
 	state = "shock_cry"
 	animated_sprite.flip_h = face_x < global_position.x
 	animated_sprite.play("shock_cry")
-	say("Ông ơi xin ông đừng đánh con bé nữa!\nThu ơi chạy ra cửa sau đi con!", 4.0)
+	say("Ông ơi tôi lạy ông, tha cho con bé đi! Nó mới chút xíu à!\nThu ơi chạy ra cửa sau đi con!!", 4.0)
 
 
 func can_shield_thu() -> bool:
@@ -64,7 +112,7 @@ func perform_shield(attacker_x: float) -> void:
 	shield_used = true
 	state = "shielding"
 	animated_sprite.flip_h = attacker_x < global_position.x
-	say("Đừng đánh con! Đánh tôi đây này!\nChạy mau đi Thu ơi!", 3.6)
+	say("Đừng đánh nó nữa! Có đánh thì đánh tôi đây này!\nChạy mau đi Thu ơi, đừng quay lại!!", 3.6)
 	shield_triggered.emit()
 
 	animated_sprite.play("shield")
