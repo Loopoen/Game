@@ -1,6 +1,7 @@
 extends Node2D
 
 const DialogBox := preload("res://scripts/ui/dialog_box.gd")
+const PuzzleOverlay := preload("res://scripts/puzzles/puzzle_overlay.gd")
 
 const INTRO_COOK_DIALOG := [
 	{"name": "Mẹ Thu", "text": "Thu ơi, nồi canh sắp sôi rồi. Con chạy qua tủ chén lấy giùm mẹ hũ đường nhanh đi, lát ba mày về chưa có cơm ổng lại kiếm chuyện…"},
@@ -20,6 +21,7 @@ const GIVEN_SPICE_DIALOG := [
 @onready var spice_jar: Node2D = $Props/TuChenGo/SpiceJar
 
 var dialog: CanvasLayer
+var puzzle_overlay: CanvasLayer
 var near_escape_door := false
 var escaping := false
 var prompt_label: Label
@@ -45,6 +47,11 @@ func _ready() -> void:
 	add_child(dialog)
 	dialog.line_changed.connect(_on_dialog_line_changed)
 	dialog.dialog_finished.connect(_on_dialog_finished)
+
+	puzzle_overlay = PuzzleOverlay.new()
+	add_child(puzzle_overlay)
+	puzzle_overlay.solved.connect(_on_puzzle_solved)
+	puzzle_overlay.closed.connect(_on_puzzle_closed)
 
 	_build_ui_prompts()
 
@@ -75,7 +82,7 @@ func _setup_peaceful_cooking_phase() -> void:
 		girl.control_enabled = false
 		girl.animated_sprite.flip_h = true
 		girl.animated_sprite.play("idle")
-		hint_label.text = "Nhiệm vụ: Phụ mẹ nấu ăn — Lấy hũ đường trên tủ chén bên trái"
+		hint_label.text = "Nhiệm vụ: Phụ mẹ nấu ăn — Sắp lại kệ gia vị trên tủ chén bên trái để lấy hũ đường"
 
 		await get_tree().create_timer(0.35).timeout
 		if is_inside_tree():
@@ -167,6 +174,63 @@ func _get_spice_world_pos() -> Vector2:
 	return Vector2(233, 273)
 
 
+func _open_spice_puzzle() -> void:
+	if not puzzle_overlay or puzzle_overlay.is_open():
+		return
+	girl.control_enabled = false
+	girl.velocity = Vector2.ZERO
+	girl.animated_sprite.play("idle")
+	interact_label.visible = false
+	puzzle_overlay.open({
+		"kind": "order",
+		"theme": "kitchen",
+		"badge_text": "KỆ GIA VỊ TRONG BẾP",
+		"tile_style": "jar",
+		"title": "Kệ gia vị của mẹ",
+		"subtitle": "Đêm qua có ai đó đã lục kệ gia vị. Năm hũ bị xếp lộn xộn, còn hũ đường thì biến mất. Xếp lại đúng thói quen của mẹ để tìm nó… nhưng đừng quay đầu lại.",
+		"clue": "Tờ giấy ghim mép tủ, nét chữ nguệch ngoạc không giống của mẹ: “Nước mắm đứng ngay bên phải hũ đường • Ớt bột đứng ngoài cùng bên phải • Muối đứng bên trái mì chính • Giữa nước mắm và ớt bột có đúng một hũ khác.”\nMép giấy ố vàng như bị nước dơ thấm vào. (Thứ tự tính từ trái sang phải)",
+		"slots_caption": "Thói quen xếp kệ của mẹ (từ trái sang phải)",
+		"tray_caption": "Chọn hũ rồi bấm vào ô để đặt — bấm để đổi chỗ hoặc chuột phải để trả về khay",
+		"empty_label": "?",
+		"slot_size": Vector2(138, 102),
+		"slot_gap": 14,
+		"items": [
+			{"label": "Nước mắm", "color": Color(0.68, 0.40, 0.16)},
+			{"label": "Muối", "color": Color(0.74, 0.84, 0.92)},
+			{"label": "Đường", "color": Color(0.94, 0.91, 0.84)},
+			{"label": "Mì chính", "color": Color(0.92, 0.86, 0.62)},
+			{"label": "Ớt bột", "color": Color(0.86, 0.24, 0.16)},
+		],
+		"solution": [1, 2, 0, 3, 4],
+		"primary_text": "Kiểm tra",
+		"hints": [
+			"Hũ ớt bột đỏ sẫm phải nằm ngoài cùng bên phải — ô số 5.",
+			"Giữa nước mắm và ớt bột có đúng một hũ khác, nên nước mắm chỉ có thể ở ô số 3.",
+			"Nước mắm đứng ngay bên phải hũ đường → hũ đường ở ô số 2.",
+			"Còn lại ô số 1 và số 4 cho muối và mì chính; muối đứng bên trái mì chính.",
+		],
+		"incomplete_text": "Còn hũ trống trên kệ kìa… Xếp đủ năm hũ đi rồi hẵng nhìn xuống gầm tủ.",
+		"wrong_text": "Sai rồi… Kệ gỗ rung khẽ như có ai vụng về đặt lại từ phía sau. Đọc lại tờ giấy ghim mép tủ xem.",
+		"success_text": "Kệ gia vị đã đúng thứ tự mẹ vẫn xếp — từ sau hũ đường, một hơi thở lạnh phả ra: “Ngoan lắm…”",
+	})
+
+
+func _on_puzzle_solved() -> void:
+	if is_chase_phase or spice_step != 0:
+		return
+	girl.control_enabled = false
+	girl.animated_sprite.play("happy")
+	_pickup_spice_jar()
+	hint_label.text = "Nhiệm vụ: Đem hũ đường lại cho mẹ bên bếp củi (Nhấn E / Space)"
+	girl.control_enabled = true
+
+
+func _on_puzzle_closed() -> void:
+	if is_chase_phase or dialog.visible:
+		return
+	girl.control_enabled = true
+
+
 func _pickup_spice_jar() -> void:
 	spice_step = 1
 	interact_label.visible = false
@@ -194,7 +258,7 @@ func _process(delta: float) -> void:
 		return
 
 	if spice_step == 0 and girl.global_position.distance_to(spice_interact_pos) <= 82.0:
-		interact_label.text = "[E / Space] Lấy hũ đường"
+		interact_label.text = "[E / Space] Sắp lại kệ gia vị"
 		interact_label.position = _get_spice_world_pos() + Vector2(-120, -52)
 		interact_label.visible = true
 	elif spice_step == 1 and girl.global_position.distance_to(mother.global_position + Vector2(0, 25)) <= 105.0:
@@ -214,7 +278,7 @@ func _physics_process(_delta: float) -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if dialog.visible:
+	if dialog.visible or (puzzle_overlay and puzzle_overlay.is_open()):
 		return
 
 	var pressed := false
@@ -230,7 +294,7 @@ func _unhandled_input(event: InputEvent) -> void:
 	if not is_chase_phase:
 		if spice_step == 0 and girl.global_position.distance_to(spice_interact_pos) <= 82.0:
 			get_viewport().set_input_as_handled()
-			_pickup_spice_jar()
+			_open_spice_puzzle()
 		elif spice_step == 1 and girl.global_position.distance_to(mother.global_position + Vector2(0, 25)) <= 105.0:
 			get_viewport().set_input_as_handled()
 			spice_step = 2

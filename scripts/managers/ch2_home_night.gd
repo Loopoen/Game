@@ -1,6 +1,7 @@
 extends Node2D
 
 const DialogBox := preload("res://scripts/ui/dialog_box.gd")
+const PuzzleOverlay := preload("res://scripts/puzzles/puzzle_overlay.gd")
 
 const MOM_COMFORT_DIALOG := [
 	{"name": "", "text": "Về tới nhà, người bố đã ngủ yên giấc trong hơi men nồng nặc. Thu lặng lẽ bước về phía giường mình."},
@@ -30,6 +31,7 @@ const DAD_ECHO_DIALOG := [
 @onready var cam: Camera2D = $Camera2D
 
 var dialog: CanvasLayer
+var puzzle_overlay: CanvasLayer
 var hint_label: Label
 var tooltip_label: Label
 var hotspot_canvas: Node2D
@@ -75,6 +77,8 @@ func _ready() -> void:
 
 	dialog = DialogBox.new()
 	add_child(dialog)
+	puzzle_overlay = PuzzleOverlay.new()
+	add_child(puzzle_overlay)
 	dialog.line_changed.connect(func(speaker: String) -> void:
 		if stage == "intro" and is_instance_valid(mother) and mother.visible:
 			if speaker == "Mẹ Thu":
@@ -367,6 +371,11 @@ func _begin_sleep_and_nightmare() -> void:
 	if not is_inside_tree():
 		return
 
+	# Thu giằng co với những bàn tay ma quấn lấy người
+	await _run_hand_puzzle()
+	if not is_inside_tree():
+		return
+
 	# MANY GHOSTLY HANDS LUNGE IN TO GRAB AND PULL HER DOWN!
 	_hands_active = true
 	_hands_progress = 0.0
@@ -409,6 +418,34 @@ func _begin_sleep_and_nightmare() -> void:
 	await _flash_nightmare_line("Cô rơi vào một màn đêm kỳ lạ…", 1.85, 28, Color(0.75, 0.88, 1.0))
 	if is_inside_tree():
 		SceneTransition.change_scene("res://scenes/chapters/chapter_02/ch2_crossroads.tscn", 0.9)
+
+
+func _run_hand_puzzle() -> void:
+	if not puzzle_overlay:
+		return
+	puzzle_overlay.open({
+		"kind": "sequence",
+		"theme": "nightmare",
+		"badge_text": "ÁC MỘNG",
+		"can_close": false,
+		"title": "Giằng khỏi bàn tay nó",
+		"subtitle": "Sáu lần bàn tay lóe lên trong bóng tối (có bàn tay lóe lại lần nữa). Chúng đang bò lên giường — nhớ thật kỹ rồi nhấn lại đúng thứ tự để giằng ra!",
+		"clue": "“Nó không vội… Nó nhớ từng bàn tay đã chạm vào cô. Và nó vẫn đang chờ bàn tay cuối cùng.”",
+		"symbols": [
+			{"label": "MIỆNG", "color": Color(0.95, 0.52, 0.45)},
+			{"label": "MẮT", "color": Color(0.62, 0.78, 1.0)},
+			{"label": "TAY", "color": Color(0.98, 0.86, 0.50)},
+			{"label": "CHÂN", "color": Color(0.62, 0.90, 0.72)},
+		],
+		"solution": [2, 0, 3, 1, 2, 0],
+		"flash_duration": 0.46,
+		"gap_duration": 0.18,
+		"watch_text": "Chúng đang bò tới… Ghi nhớ thứ tự từng bàn tay lóe sáng…",
+		"input_text": "Chúng sắp chạm vào em! Nhấn lại đúng thứ tự để giằng ra!",
+		"wrong_text": "Những ngón tay siết chặt hơn, lạnh buốt… Nhìn lại thứ tự đi!",
+		"success_text": "Thu vùng mạnh một cái — các bàn tay khựng lại trong chốc lát…",
+	})
+	await puzzle_overlay.solved
 
 
 func _flash_nightmare_line(txt: String, hold_sec: float, font_sz: int, col: Color) -> void:

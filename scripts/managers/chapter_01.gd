@@ -1,6 +1,12 @@
 extends Node2D
 
 const DialogBox := preload("res://scripts/ui/dialog_box.gd")
+const PuzzleOverlay := preload("res://scripts/puzzles/puzzle_overlay.gd")
+
+const PAPER_DIALOG := [
+	{"name": "Thu", "text": "“ĐỪNG NGHE LỜI NGỌT CỦA THỨ DƯỚI SÔNG”… Ai lại viết câu này rồi xé vụn giấu dưới nền nhà mình?!"},
+	{"name": "Thu", "text": "Nét chữ run rẩy quá… Mình chưa kịp nghĩ nữa rồi — ngoài cửa có tiếng bước chân loạng choạng…"},
+]
 
 const DOOR_BANG_DIALOG := [
 	{"name": "Ba Thu (ngoài cửa)", "text": "RẦM!! Đập cho tan cửa bây giờ! Con ranh kia chết đâu rồi hả?! Tao về tới ngõ mà mày dám đóng kín cửa nhốt tao ngoài mưa à?!"},
@@ -15,6 +21,7 @@ const INTRO_DIALOG := [
 ]
 
 var dialog: CanvasLayer
+var puzzle_overlay: CanvasLayer
 var intro_done := false
 var dialog_stage := ""
 
@@ -22,6 +29,9 @@ var sweeping_phase := false
 var sweeping_busy := false
 var dust_spots: Array[Dictionary] = []
 var swept_count := 0
+var paper_phase := false
+var paper_solved := false
+var paper_spot := Vector2(545, 425)
 var _pulse_time := 0.0
 var _sweep_fx_time := 0.0
 var _sweep_fx_pos := Vector2.ZERO
@@ -46,6 +56,11 @@ func _ready() -> void:
 	dialog = DialogBox.new()
 	add_child(dialog)
 	dialog.dialog_finished.connect(_on_dialog_finished)
+
+	puzzle_overlay = PuzzleOverlay.new()
+	add_child(puzzle_overlay)
+	puzzle_overlay.solved.connect(_on_paper_puzzle_solved)
+	puzzle_overlay.closed.connect(_on_paper_puzzle_closed)
 
 	$DoorKitchen.body_entered.connect(_on_door_kitchen_entered)
 	_build_ui()
@@ -145,17 +160,29 @@ func _process(delta: float) -> void:
 	if sweep_canvas:
 		sweep_canvas.queue_redraw()
 
-	if not sweeping_phase or sweeping_busy or dialog.visible or not girl.control_enabled:
-		interact_label.visible = false
+	interact_label.visible = false
+	if dialog.visible or (puzzle_overlay and puzzle_overlay.is_open()) or not girl.control_enabled:
 		return
 
-	var nearest := _find_nearest_dust()
-	if nearest >= 0:
-		var p: Vector2 = dust_spots[nearest]["pos"]
-		interact_label.position = p + Vector2(-100, -54)
-		interact_label.visible = true
-	else:
-		interact_label.visible = false
+	if sweeping_phase:
+		if sweeping_busy:
+			return
+		var nearest := _find_nearest_dust()
+		if nearest >= 0:
+			var p: Vector2 = dust_spots[nearest]["pos"]
+			interact_label.text = "[E / Space] Quét nhà"
+			interact_label.position = p + Vector2(-100, -54)
+			interact_label.visible = true
+	elif paper_phase and not paper_solved:
+		if _is_near_paper():
+			interact_label.text = "[E / Space] Nhặt mảnh giấy"
+			interact_label.position = paper_spot + Vector2(-100, -48)
+			interact_label.visible = true
+
+
+func _is_near_paper() -> bool:
+	var feet_pos := girl.global_position + Vector2(0, 40)
+	return feet_pos.distance_to(paper_spot) <= 90.0
 
 
 func _find_nearest_dust() -> int:
@@ -173,7 +200,7 @@ func _find_nearest_dust() -> int:
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if not sweeping_phase or sweeping_busy or dialog.visible or not girl.control_enabled:
+	if dialog.visible or (puzzle_overlay and puzzle_overlay.is_open()) or not girl.control_enabled:
 		return
 
 	var pressed := false
@@ -184,6 +211,15 @@ func _unhandled_input(event: InputEvent) -> void:
 		pressed = true
 
 	if not pressed:
+		return
+
+	if paper_phase and not paper_solved:
+		if _is_near_paper():
+			get_viewport().set_input_as_handled()
+			_open_paper_puzzle()
+		return
+
+	if not sweeping_phase or sweeping_busy:
 		return
 
 	var idx := _find_nearest_dust()
@@ -216,9 +252,82 @@ func _perform_sweep(idx: int) -> void:
 		hint_label.text = "Nhiệm vụ: Quét sạch nền nhà trước (%d/%d) — Đến gần đống bụi và nhấn E / Space" % [swept_count, dust_spots.size()]
 		girl.control_enabled = true
 	else:
-		sweeping_phase = false
-		hint_label.text = ""
-		_trigger_drunk_dad_arrival()
+		_begin_paper_phase(spot_pos)
+
+
+func _begin_paper_phase(spot_pos: Vector2) -> void:
+	sweeping_phase = false
+	paper_phase = true
+	paper_solved = false
+	paper_spot = spot_pos
+	girl.control_enabled = true
+	girl.animated_sprite.play("idle")
+	hint_label.text = "Có gì đó trắng lộ ra dưới lớp bụi… Lại gần mảnh giấy và nhấn E / Space để nhặt"
+
+
+func _open_paper_puzzle() -> void:
+	if not puzzle_overlay or puzzle_overlay.is_open():
+		return
+	girl.control_enabled = false
+	girl.velocity = Vector2.ZERO
+	girl.animated_sprite.play("idle")
+	interact_label.visible = false
+	puzzle_overlay.open({
+		"kind": "order",
+		"theme": "paper",
+		"badge_text": "MẢNH GIẤY RÁCH DƯỚI NỀN",
+		"tile_style": "word",
+		"title": "Chữ viết dưới nền nhà",
+		"subtitle": "Tám mảnh chữ lạnh buốt, nét bút run như có ai vừa viết vừa ngoái nhìn ra cửa… Hai mảnh lạc từ một dòng khác rách lẫn vào.",
+		"clue": "“Mực chưa kịp khô… mùi tanh lạnh bốc lên từ mặt giấy.”\nHai mảnh chữ không thuộc về câu này. Ghép 8 mảnh còn lại thành một lời hoàn chỉnh — trước khi bóng đen ngoài cửa kịp tới.",
+		"slots_caption": "Ghép lại lời cảnh báo",
+		"tray_caption": "Chọn mảnh chữ rồi bấm vào ô để đặt — chuột phải để trả lại khay",
+		"empty_label": "___",
+		"slot_size": Vector2(96, 62),
+		"slot_gap": 8,
+		"items": [
+			{"label": "ĐỪNG"},
+			{"label": "NGHE"},
+			{"label": "LỜI"},
+			{"label": "NGỌT"},
+			{"label": "CỦA"},
+			{"label": "THỨ"},
+			{"label": "DƯỚI"},
+			{"label": "SÔNG"},
+			{"label": "HÃY"},
+			{"label": "BÊN"},
+		],
+		"solution": [0, 1, 2, 3, 4, 5, 6, 7],
+		"primary_text": "Ghép câu",
+		"hints": [
+			"Lời mở đầu là một tiếng gào nghẹn trong cổ họng: “ĐỪNG…”",
+			"Sau “lời” là vị ngọt giả tạo đến rợn người: “NGỌT”.",
+			"“Thứ” ấy trồi lên từ bùn đen — hai chữ DƯỚI, SÔNG khép lại câu.",
+			"Hai mảnh thừa (“HÃY”, “BÊN”) như bị ai cố tình nhét vào để đánh lạc hướng.",
+		],
+		"incomplete_text": "Còn ô trống… Lời cảnh báo chưa trọn thì thứ dưới sông vẫn còn nghe được tiếng em.",
+		"wrong_text": "Câu vừa ghép nghe như có ai đọc ngược lại sau gáy… Hai mảnh thừa vẫn nằm trong khay, đọc lại cho đúng nhịp.",
+		"success_text": "“ĐỪNG NGHE LỜI NGỌT CỦA THỨ DƯỚI SÔNG” — nét chữ cuối run lên, mực đen ngấm lan như có ai vừa áp bàn tay lạnh lên mặt giấy…",
+	})
+
+
+func _on_paper_puzzle_solved() -> void:
+	if not paper_phase or paper_solved:
+		return
+	paper_phase = false
+	paper_solved = true
+	hint_label.text = ""
+	interact_label.visible = false
+	girl.control_enabled = false
+	girl.animated_sprite.play("idle")
+	dialog_stage = "paper"
+	dialog.start(PAPER_DIALOG)
+
+
+func _on_paper_puzzle_closed() -> void:
+	if paper_phase and not paper_solved and not dialog.visible:
+		girl.control_enabled = true
+		hint_label.text = "Có gì đó trắng lộ ra dưới lớp bụi… Lại gần mảnh giấy và nhấn E / Space để nhặt"
 
 
 func _shake_camera(intensity: float, duration: float) -> void:
@@ -271,6 +380,11 @@ func _on_girl_defense_finished() -> void:
 
 
 func _on_dialog_finished() -> void:
+	if dialog_stage == "paper":
+		dialog_stage = ""
+		_trigger_drunk_dad_arrival()
+		return
+
 	if dialog_stage == "door_bang":
 		dialog_stage = ""
 		# Drunk father kicks in from the front door and marches straight at Thu!
@@ -300,6 +414,8 @@ func _on_door_kitchen_entered(body: Node) -> void:
 		SceneTransition.change_scene("res://scenes/chapters/chapter_01/kitten.tscn")
 	elif sweeping_phase:
 		hint_label.text = "Quét xong nền nhà trước (%d/%d) rồi hãy xuống bếp nhé!" % [swept_count, dust_spots.size()]
+	elif paper_phase:
+		hint_label.text = "Nhặt và ghép mảnh giấy dưới nền trước đã…"
 
 
 class _SweepCanvas extends Node2D:
@@ -322,6 +438,22 @@ class _SweepCanvas extends Node2D:
 			draw_circle(Vector2(2, -7), 6.0, Color(0.28, 0.24, 0.17, 0.78))
 			draw_arc(Vector2.ZERO, 24.0 + pulse * 6.0, 0.0, TAU, 24, Color(1.0, 0.90, 0.45, 0.45 + pulse * 0.35), 2.0)
 		draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
+
+		# Torn paper revealed under the dust after sweeping
+		if owner_h.paper_phase and not owner_h.paper_solved:
+			var pp: Vector2 = owner_h.paper_spot
+			draw_set_transform(pp, 0.0, Vector2(1.0, 0.5))
+			draw_arc(Vector2.ZERO, 30.0 + pulse * 7.0, 0.0, TAU, 26, Color(1.0, 0.92, 0.55, 0.50 + pulse * 0.35), 2.2)
+			draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
+			draw_set_transform(pp, -0.16, Vector2.ONE)
+			draw_colored_polygon(PackedVector2Array([
+				Vector2(-22, -14), Vector2(20, -17), Vector2(24, -2),
+				Vector2(17, 4), Vector2(22, 13), Vector2(-8, 16),
+				Vector2(-14, 9), Vector2(-24, 11), Vector2(-19, 0),
+			]), Color(0.93, 0.89, 0.78, 0.97))
+			for k in range(4):
+				draw_line(Vector2(-14, -9 + k * 5.5), Vector2(14 - (k % 2) * 5, -10 + k * 5.5), Color(0.25, 0.20, 0.18, 0.75), 1.7)
+			draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
 
 		# Sweeping broom & dust puff visual when Thu sweeps
 		if owner_h._sweep_fx_time > 0.0:
